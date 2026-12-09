@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LCC · VE 대안 비교 · MANMIN Ver-6.1</title>
+
+<meta name="description" content="분석기간 · 할인율을 넣고 항목별 대안 2~4개의 초기비 · 수선 교체 · 유지관리비 · 잔존가치를 현재가치 생애주기비용(LCC)으로 비교해 절감액 · 가치향상도와 함께 LCC 분석서 · 설계VE 제안서(별지 제7호 형식) A4로 출력하는 대안 비교 도구 | ARCHITECT KIM MANMIN">
+
+<link rel="canonical" href="https://manminkim-eng.github.io/Life-Cycle-Cost/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MANMIN ENGINEERING">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="LCC · VE 대안 비교 · MANMIN Ver-6.1">
+<meta property="og:description" content="분석기간 · 할인율을 넣고 항목별 대안 2~4개의 초기비 · 수선 교체 · 유지관리비 · 잔존가치를 현재가치 생애주기비용(LCC)으로 비교해 절감액 · 가치향상도와 함께 LCC 분석서 · 설계VE 제안서(별지 제7호 형식) A4로 출력하는 대안 비교 도구 | ARCHITECT KIM MANMIN">
+<meta property="og:url" content="https://manminkim-eng.github.io/Life-Cycle-Cost/">
+<meta property="og:image" content="https://manminkim-eng.github.io/Life-Cycle-Cost/og-card.jpg">
+<meta property="og:image:secure_url" content="https://manminkim-eng.github.io/Life-Cycle-Cost/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LCC · VE 대안 비교 · MANMIN Ver-6.1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LCC · VE 대안 비교 · MANMIN Ver-6.1">
+<meta name="twitter:description" content="분석기간 · 할인율을 넣고 항목별 대안 2~4개의 초기비 · 수선 교체 · 유지관리비 · 잔존가치를 현재가치 생애주기비용(LCC)으로 비교해 절감액 · 가치향상도와 함께 LCC 분석서 · 설계VE 제안서(별지 제7호 형식) A4로 출력하는 대안 비교 도구 | ARCHITECT KIM MANMIN">
+<meta name="twitter:image" content="https://manminkim-eng.github.io/Life-Cycle-Cost/og-card.jpg">
+
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#785a28"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="LCC비교"/>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png"/>
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192x192.png"/>
+<link rel="icon" type="image/x-icon" href="./favicon.ico"/>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png"/>
+<meta name="msapplication-TileColor" content="#785a28"/>
+<meta name="msapplication-TileImage" content="icons/icon-144x144.png"/>
+
+<link rel="stylesheet" href="./assets/fonts/manmin-fonts.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" integrity="sha384-SN6A48CJQjx946+DRb8wsoifC4a8ur9ZS6R+HCTgnBHOKCa6GLXAR3Qn8d1jztxg" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+<style>:root{--d:#d8ac50;--d-deep:#785a28;--d-lt:#f1cd7c;--d-tint:#f6ecd6;--d-rgb:216,172,80;--fs-badge:11px;--fs-cap:11.5px;--fs-sm:12.5px;--fs-desc:13px;--fs-body:14px;--fs-sec:16px;--fs-card:17px;--fs-stat:20px;}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body,button,input,select,textarea,table,th,td,div,span,p,h1,h2,h3,h4,h5,h6,li,label,strong,em,small
+  {font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR Local','Malgun Gothic',sans-serif;}
+body{background:#f4f6f9;color:#1a2744;min-height:100vh;}
+
+.hdr-shell{background:linear-gradient(135deg,#14110b 0%,#785a28 50%,#8f6b2e 100%);
+  box-shadow:0 2px 20px rgba(120,90,40,.35);}
+.app-header{background:transparent;color:#fff;}
+.header-inner{max-width:1300px;margin:0 auto;padding:20px 24px 16px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.brand-logo{display:flex;align-items:flex-start;min-width:0;}
+.brand-texts{min-width:0;}
+.hdr-eyebrow{font-size:11px;font-weight:600;opacity:.7;color:#fff;letter-spacing:.15em;line-height:16px;
+  text-transform:uppercase;margin-bottom:6px;}
+.hdr-h1{font-size:26px;font-weight:900;color:#fff;letter-spacing:.04em;line-height:1.2;}
+.hdr-sub{font-size:11px;margin-top:8px;color:#fff;opacity:.85;letter-spacing:.02em;line-height:17px;}
+.hdr-manmin{font-family:'Orbitron',sans-serif!important;font-weight:900;font-size:12px;
+  color:#f1cd7c;letter-spacing:.08em;text-shadow:0 0 8px rgba(134,239,172,.6);
+  white-space:nowrap;display:inline-block;line-height:17px;vertical-align:top;}
+.hdr-right-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  padding-bottom:2px;flex-shrink:0;}
+.hdr-right{text-align:right;opacity:.75;color:#fff;font-size:11px;line-height:16px;}   
+.hdr-right strong{font-size:13px;font-weight:700;line-height:19px;}
+.hdr-right em{font-size:11px;color:#f1cd7c;font-style:normal;display:block;margin-top:4px;line-height:15px;}
+@media(max-width:768px){ .hdr-right{display:none;} .hdr-right-wrap{gap:0;} }
+@media(max-width:640px){
+  .hdr-h1{font-size:18px;}
+  
+  .header-inner{padding:20px 14px 16px;row-gap:0;}
+  .hdr-right-wrap{padding-bottom:0;}
+  .tab-bar-inner{padding:4px 14px 0;}
+}
+
+.tab-bar{background:transparent;overflow-x:auto;scrollbar-width:none;}   
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab-bar-inner{max-width:1300px;margin:0 auto;padding:4px 24px 0;display:flex;}
+.tb.tb-manual{margin-left:auto;text-decoration:none;white-space:nowrap;}   
+.tb{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.75);font-family:inherit;
+  padding:11px 16px;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:19px;
+  border-bottom:3px solid transparent;   
+  transition:all .15s;display:flex;align-items:center;gap:5px;
+  white-space:nowrap;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
+.tb:hover{color:#fff;background:rgba(255,255,255,.09);}
+.tb.active{color:#fff;background:#785a28;border-bottom-color:#f1cd7c;}
+
+.sum-bar-wrap{background:#0f172a;padding:10px 0;}
+.sum-bar{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:14px;}
+.sum-item{font-size:12px;color:#94a3b8;line-height:18px;}
+.sum-item b{font-family:'JetBrains Mono','Pretendard Variable',Pretendard,'Noto Sans KR',monospace;font-weight:700;color:#f1cd7c;}
+@media(max-width:640px){.sum-bar{padding:0 14px;}.sum-item{font-size:11px;}}
+
+.pwa-install-banner{
+  background:linear-gradient(135deg,#3d2e15 0%,#785a28 60%,#0e5bc0 100%) !important;
+  border:2px solid rgba(147,197,253,.35) !important;
+  border-radius:20px !important;
+  padding:16px 18px !important;
+  bottom:14px !important;left:14px !important;right:14px !important;
+  box-shadow:0 8px 40px rgba(120,90,40,.5) !important;
+  gap:13px !important;
+  animation:dem-banner-up .4s cubic-bezier(.22,.61,.36,1) !important;
+}
+@keyframes dem-banner-up{from{transform:translateY(120%);opacity:0}to{transform:translateY(0);opacity:1}}
+.pwa-install-banner img{
+  width:52px !important;height:52px !important;
+  border-radius:13px !important;
+  box-shadow:0 3px 14px rgba(120,90,40,.4) !important;
+  object-fit:cover;
+}
+.pwa-banner-title{font-size:14px !important;font-weight:800 !important;color:#fff !important;}
+.pwa-banner-desc{font-size:11px !important;color:#f1cd7c !important;margin-top:3px !important;font-weight:600 !important;}
+.pwa-btn-install{
+  background:linear-gradient(135deg,#f97316,#ea580c) !important;
+  color:#fff !important;
+  font-size:12px !important;font-weight:800 !important;
+  padding:10px 18px !important;border-radius:10px !important;
+  box-shadow:0 2px 10px rgba(249,115,22,.4) !important;
+  cursor:pointer;font-family:inherit;border:none;
+  transition:all .2s !important;white-space:nowrap;
+}
+.pwa-btn-install:hover{transform:translateY(-1px) !important;}
+.pwa-btn-dismiss{
+  color:rgba(255,255,255,.75) !important;
+  font-size:12px !important;font-weight:700 !important;
+  padding:10px 13px !important;border:1px solid rgba(147,197,253,.25) !important;
+  border-radius:10px !important;background:rgba(255,255,255,.1) !important;
+  cursor:pointer;font-family:inherit;
+  transition:all .15s !important;white-space:nowrap;
+}
+.pwa-btn-dismiss:hover{color:#fbf6ea !important;}
+
+#ios-modal-dem{
+  position:fixed;bottom:0;left:0;right:0;z-index:10000;
+  background:linear-gradient(135deg,#3d2e15,#785a28);
+  border-top:2px solid rgba(147,197,253,.5);
+  border-radius:20px 20px 0 0;
+  padding:22px 20px calc(18px + env(safe-area-inset-bottom,0px));
+  display:none;
+  box-shadow:0 -8px 40px rgba(120,90,40,.55);
+  animation:dem-ios-up .35s cubic-bezier(.22,.61,.36,1);
+}
+#ios-modal-dem.show{display:block;}
+@keyframes dem-ios-up{from{transform:translateY(110%);opacity:0}to{transform:translateY(0);opacity:1}}
+.dm-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.dm-title{font-size:15px;font-weight:800;color:#fff;}
+.dm-cls{background:rgba(255,255,255,.12);border:none;color:#fff;
+  width:28px;height:28px;border-radius:50%;font-size:13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;}
+.dm-step{display:flex;align-items:flex-start;gap:12px;
+  background:rgba(255,255,255,.07);border-radius:10px;padding:12px;margin-bottom:8px;}
+.dm-num{min-width:26px;height:26px;border-radius:50%;
+  background:rgba(249,115,22,.35);border:1px solid rgba(249,115,22,.6);
+  color:#fed7aa;font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dm-txt{font-size:13px;color:#f1dfb5;line-height:1.5;}
+.dm-txt strong{color:#fff;}
+.dm-foot{text-align:center;font-size:11px;color:#f1cd7c;margin-top:12px;}
+
+@media(max-width:480px){
+  .pwa-install-banner{bottom:10px !important;left:10px !important;right:10px !important;padding:13px 14px !important;}
+  .pwa-install-banner img{width:42px !important;height:42px !important;}
+}
+@media(max-width:420px){.pwa-banner-desc{display:none;}}
+
+.main-wrap{max-width:1100px;margin:0 auto;padding:20px 16px 90px;}
+.tab-panel{display:none;animation:fadeUp .25s ease both;}
+.tab-panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.law-strip{background:#fbf6ea;border:1px solid #f1dfb5;border-radius:8px;padding:10px 13px;margin-bottom:18px;display:flex;align-items:flex-start;gap:9px;}
+.law-strip svg{width:14px;height:14px;stroke:#1d4ed8;fill:none;stroke-width:2;flex-shrink:0;margin-top:2px;}
+.law-strip-text{font-size:11px;color:#1e40af;font-weight:600;line-height:1.7;}
+.law-strip-text strong{color:#1d4ed8;}
+
+.total-banner{background:linear-gradient(135deg,#785a28 0%,#8f6b2e 100%);border-radius:14px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;box-shadow:0 4px 20px rgba(120,90,40,.2);gap:12px;flex-wrap:wrap;}
+.total-banner-label{font-size:11px;font-weight:700;color:rgba(255,255,255,.65);letter-spacing:.06em;text-transform:uppercase;}
+.total-banner-desc{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;}
+.total-banner-amount{font-size:26px;font-weight:900;color:#fff;letter-spacing:-.02em;}
+.total-banner-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px;}
+.total-banner-right{text-align:right;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.col-stack{display:flex;flex-direction:column;gap:16px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.flex-row{display:flex;align-items:center;gap:8px;}
+.unit-label{font-size:11px;color:#94a3b8;font-weight:700;white-space:nowrap;}
+.mb16{margin-bottom:16px;}
+
+.card{background:#fff;border:1px solid #e4e9f0;border-radius:12px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+.card-header{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #eef1f6;flex-wrap:wrap;}
+.card-icon{width:30px;height:30px;border-radius:8px;background:#eaf0fb;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.card-icon svg{width:14px;height:14px;stroke:#785a28;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.card-title{font-size:13px;font-weight:800;color:#1a2744;}
+.card-badge{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#fff3ed;color:#c2410c;border:1px solid #fed7aa;white-space:nowrap;}
+
+.field-label{font-size:11px;font-weight:700;color:#6b7a99;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px;}
+.fire-input{width:100%;padding:9px 12px;background:#f8fafd;border:1.5px solid #dde3ed;border-radius:8px;color:#1a2744;font-size:13px;font-weight:600;font-family:inherit;outline:none;transition:border-color .18s,box-shadow .18s;}
+.fire-input:focus{border-color:#785a28;box-shadow:0 0 0 3px rgba(120,90,40,.12);background:#fff;}
+.fire-input:disabled{opacity:.35;cursor:not-allowed;background:#f1f4f9;}
+.fire-input.red-border{border-color:#fca5a5;}
+.fire-input.red-border:focus{border-color:#e63312;box-shadow:0 0 0 3px rgba(230,51,18,.12);}
+.date-input{width:100%;padding:8px 12px;background:#eef4ff;border:1.5px solid #c0d4f5;border-radius:8px;color:#785a28;font-size:13px;font-weight:700;font-family:inherit;outline:none;cursor:pointer;transition:border-color .18s;}
+.date-input:focus{border-color:#785a28;box-shadow:0 0 0 3px rgba(120,90,40,.12);background:#fff;}
+.date-input::-webkit-calendar-picker-indicator{opacity:.5;cursor:pointer;filter:invert(20%) sepia(80%) saturate(600%) hue-rotate(200deg);}
+.fire-select{width:100%;padding:9px 28px 9px 11px;background:#f8fafd;border:1.5px solid #dde3ed;border-radius:8px;color:#1a2744;font-size:12px;font-weight:700;font-family:inherit;outline:none;cursor:pointer;transition:border-color .18s;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230c4da2' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;}
+.fire-select:focus{border-color:#785a28;box-shadow:0 0 0 3px rgba(120,90,40,.12);background-color:#fff;}
+
+.worker-slot{border:1.5px solid #e4e9f0;border-radius:10px;padding:13px;margin-bottom:10px;background:#fafbfd;}
+.worker-slot.primary{border-left:3px solid #785a28;}
+.worker-slot.secondary{border-left:3px solid #94a3b8;}
+.worker-tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.tag-pill{padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;}
+.tag-blue{background:#f6ecd6;color:#1d4ed8;}
+.tag-gray{background:#f1f5f9;color:#64748b;}
+.mini-calc{margin-top:8px;padding:6px 10px;border-radius:6px;background:#fbf6ea;font-size:11px;color:#1d4ed8;font-weight:600;word-break:break-all;}
+
+.nego-box{background:#fff8f5;border:1.5px solid #fdba74;border-radius:10px;padding:13px;margin-top:12px;}
+.nego-label{font-size:11px;font-weight:700;color:#ea580c;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+.nego-label svg{width:11px;height:11px;stroke:#ea580c;fill:none;stroke-width:2;flex-shrink:0;}
+.nego-note{font-size:11px;color:#fb923c;margin-top:6px;}
+
+.rate-slot{background:#f8fafd;border:1.5px solid #dde3ed;border-radius:10px;padding:13px;}
+.rate-slot-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.rate-slot-label{font-size:11px;font-weight:800;color:#6b7a99;letter-spacing:.07em;text-transform:uppercase;}
+.rate-slot-value{font-size:17px;font-weight:900;color:#785a28;}
+.rate-slot-value.red{color:#e63312;}
+.rate-range-badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:#fff3ed;color:#c2410c;border:1px solid #fed7aa;margin-bottom:8px;display:inline-block;}
+.rate-slider{width:100%;height:4px;border-radius:2px;outline:none;cursor:pointer;margin:8px 0 4px;-webkit-appearance:none;appearance:none;}
+.rate-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#785a28;border:2px solid #fff;box-shadow:0 1px 6px rgba(120,90,40,.35);cursor:pointer;}
+.rate-slider.red-thumb::-webkit-slider-thumb{background:#e63312;}
+.rate-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#785a28;border:2px solid #fff;cursor:pointer;}
+.rate-minmax{display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;font-weight:600;}
+.rate-sub{font-size:11px;color:#64748b;margin-top:5px;word-break:break-all;}
+.rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.vat-toggle{display:flex;align-items:center;gap:10px;padding:11px 13px;background:#f8fafd;border:1.5px solid #dde3ed;border-radius:8px;cursor:pointer;margin-top:12px;transition:border-color .18s;}
+.vat-toggle:hover{border-color:#15803d;}
+.vat-toggle input[type=checkbox]{accent-color:#15803d;width:16px;height:16px;cursor:pointer;flex-shrink:0;}
+.vat-toggle label{font-size:7px;font-weight:800;color:#1a2744;cursor:pointer;font-family:inherit;letter-spacing:.02em;}
+
+.a4-export-bar{background:#fff;border:1px solid #f6ecd6;border-radius:10px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.bar-lbl{font-size:11px;font-weight:700;color:#5c4420;}
+
+.btn-export,.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 16px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;
+  border:none;font-family:inherit;white-space:nowrap;line-height:1.2;min-height:38px;
+  transition:background .15s,box-shadow .15s,transform .1s;}
+.mm-btn-print{background:#785a28;color:#fff;}
+.mm-btn-jpg{background:#7e22ce;color:#fff;}
+
+@media(max-width:480px){ .a4-export-bar{flex-direction:column;align-items:stretch;}
+  .a4-export-bar .btn-export,.a4-export-bar .mm-btn{width:100%;} }
+.a4-wrap{background:#64748b;padding:20px 20px 32px;min-height:300px;display:flex;justify-content:center;align-items:flex-start;border-radius:10px;overflow:hidden;}
+@media(max-width:640px){.a4-wrap{padding:8px 8px 24px;}}
+.a4-scale-wrap{display:block;transform-origin:top center;flex-shrink:0;}
+
+.a4-page{background:#fff;width:794px;height:1123px;min-height:1123px;margin:0;padding:53px 45px 83px 53px;box-shadow:0 8px 40px rgba(0,0,0,.28);font-size:11px;color:#1a1a1a;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  font-family:'Noto Sans KR Local','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}
+.a4-page .mono,.a4-page code{font-family:'JetBrains Mono','Noto Sans KR Local',monospace;}
+
+#mm-save-ov{display:none;position:fixed;inset:0;z-index:9999;background:rgba(12,26,46,.82);
+  align-items:center;justify-content:center;padding:18px;}
+#mm-save-ov.show{display:flex;}
+.mm-sheet{background:#fff;border:1px solid #f6ecd6;border-radius:14px;width:100%;max-width:720px;
+  max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.45);}
+.mm-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 18px;border-bottom:1px solid #e2e8f0;}
+.mm-sheet-title{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:900;
+  letter-spacing:.12em;color:#785a28;text-transform:uppercase;}
+.mm-sheet-note{font-size:11px;color:#64748b;margin-top:4px;}
+.mm-sheet-body{padding:16px 18px;overflow-y:auto;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
+.mm-shot{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:9px;
+  display:flex;flex-direction:column;gap:8px;}
+.mm-shot img{width:100%;height:auto;border-radius:4px;background:#fff;display:block;
+  border:1px solid #e2e8f0;}
+.mm-shot-btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;
+  border-radius:7px;border:1px solid #c4b5fd;background:none;color:#7e22ce;
+  font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .15s;}
+.mm-shot-btn:hover{background:#f5f3ff;}
+.mm-sheet-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;
+  padding:13px 18px;border-top:1px solid #e2e8f0;}
+.mm-btn-close{background:#e2e8f0;color:#334155;}
+.mm-sheet-head > div:first-child{flex:1 1 auto;min-width:0;}
+.mm-sheet-head .btn-export{flex:0 0 auto;}
+@media(max-width:480px){
+  .mm-sheet-body{grid-template-columns:1fr;padding:12px;}
+  .mm-sheet-body.multi{grid-template-columns:repeat(2,1fr);}
+  .mm-sheet-foot{justify-content:stretch;} .mm-sheet-foot .btn-export{flex:1;}
+  .mm-sheet-head{padding:12px 14px;gap:8px;}
+  .mm-sheet-title{font-size:11px;}
+  .mm-sheet-note{font-size:11px;line-height:1.45;}
+  .mm-sheet-head .btn-export{padding:6px 9px!important;min-height:28px!important;
+    font-size:11px!important;align-self:flex-start;}
+  .mm-shot{padding:7px;} .mm-shot-btn{padding:6px;font-size:11px;}
+  .mm-shot img{max-height:46vh;object-fit:contain;}
+}
+
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(14px);background:#0c1a2e;color:#fff;padding:8px 16px;border-radius:16px;font-size:12px;font-weight:700;opacity:0;transition:all .25s;z-index:9500;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.a4-top-bar{height:6px;background:#785a28;border-radius:2px;margin-bottom:16px;flex-shrink:0;}
+.a4-title{text-align:center;margin-bottom:14px;flex-shrink:0;}
+.a4-title h2{font-size:22px;font-weight:900;color:#785a28;letter-spacing:-.01em;}
+.a4-tbl{width:100%;border-collapse:collapse;table-layout:fixed;flex-shrink:0;}
+.a4-tbl th,.a4-tbl td{border:1px solid #3a4a5e;height:34px;padding:4px 10px;vertical-align:middle;font-size:12px;overflow-wrap:anywhere;word-break:keep-all;line-height:1.35;}  
+.a4-tbl thead tr{background:#785a28;color:#fff;}
+.a4-tbl thead th{font-size:12px;font-weight:700;text-align:center;height:36px;}
+.a4-info-tbl{margin-bottom:12px;}
+.a4-th{background:#f6ecd6;font-weight:700;text-align:center;color:#785a28;font-size:11.5px;}
+.a4-td{font-weight:600;font-size:12px;}
+.a4-td-c{text-align:center;font-size:12px;}
+.a4-calc-tbl{margin-bottom:12px;}
+.a4-item{background:#f5f7fa;font-weight:700;text-align:left;padding-left:14px;font-size:12px;}
+.a4-desc{text-align:right;font-size:10.5px;color:#5a6a80;font-style:italic;}
+.a4-amt{text-align:right;font-weight:700;font-size:12px;}
+.a4-row-sub{background:#f6ecd6;}
+.a4-row-sub td{color:#785a28;font-weight:800;font-size:12px;}
+.a4-row-nego td{color:#dc2626;}
+.a4-row-vat td{color:#1d4ed8;}
+.a4-tfoot-row{background:#785a28;}
+.a4-tfoot-row td{color:#fff;font-weight:800;font-size:14px;height:46px;letter-spacing:.08em;text-align:center;}
+.a4-tfoot-row .a4-amt{font-size:18px;font-weight:900;}
+.a4-sign{margin-top:auto;padding-top:10px;flex-shrink:0;}
+.a4-sign-submit{font-size:12px;color:#334155;margin-bottom:6px;text-align:right;}
+.a4-sign-date{font-size:15px;font-weight:800;letter-spacing:.16em;color:#785a28;margin-bottom:8px;text-align:right;}
+.a4-sign-legal{border-top:1.5px solid #dde3ed;padding-top:6px;margin-bottom:8px;}
+.a4-sign-legal p{font-size:8.5px;color:#94a3b8;line-height:1.7;}
+.a4-sign-legal .lbl{font-size:9.5px;font-weight:700;color:#64748b;margin-bottom:3px;}
+.a4-sign-supervisor{display:flex;justify-content:flex-end;align-items:center;gap:14px;}
+.a4-sign-supervisor .name{font-size:15px;font-weight:800;letter-spacing:.08em;color:#1a2744;}
+.a4-sign-supervisor .hint{font-size:14px;color:#1a2744;font-weight:700;}
+.a4-footer{flex-shrink:0;margin-top:10px;}
+.a4-bot-bar{height:6px;background:#785a28;border-radius:2px;}
+.a4-footer-ver{text-align:right;font-size:7.5px;font-weight:700;color:#94a3b8;letter-spacing:.12em;margin-top:3px;}
+
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  html,body{background:#fff!important;margin:0;padding:0;}
+  .hdr-shell,.app-header,.tab-bar,.sum-bar-wrap,.main-wrap .tab-panel:not(#tab-result),.a4-export-bar,
+  .fml-overlay,#fab-group,.toast,.pwa-install-banner,#ios-modal-dem,#mm-save-ov,.no-print{display:none!important;}
+  #tab-result{display:block!important;}
+  
+  .main-wrap{padding:0!important;margin:0!important;max-width:none!important;}
+  .a4-wrap{background:#fff!important;padding:0!important;min-height:unset!important;border-radius:0!important;display:block!important;}
+  .a4-scale-wrap{transform:none!important;margin:0!important;height:auto!important;width:auto!important;max-width:none!important;}
+  
+  
+  .a4-page{width:100%!important;max-width:100%!important;height:261mm!important;min-height:unset!important;box-shadow:none!important;border:none!important;
+    padding:0!important;margin:0!important;overflow:visible!important;}
+  .a4-tbl{break-inside:avoid;page-break-inside:avoid;}
+  @page{size:A4 portrait;margin:14mm 12mm 22mm 14mm;}
+}
+
+.ref-block{border:1px solid #e4e9f0;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.04);margin-bottom:16px;}
+.ref-block-header{background:#785a28;padding:9px 15px;font-size:11px;font-weight:800;color:#fff;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.ref-block-header svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2;}
+.ref-block-body{padding:13px 15px;}
+.ref-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f4f9;font-size:12px;gap:8px;}
+.ref-item:last-child{border-bottom:none;}
+.ref-item-label{color:#64748b;font-weight:600;}
+.ref-item-value{color:#785a28;font-weight:700;text-align:right;}
+.warn-box{background:#fff8f5;border:1px solid #fdba74;border-radius:8px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start;margin-top:8px;}
+.warn-box svg{width:13px;height:13px;stroke:#ea580c;fill:none;stroke-width:2;flex-shrink:0;margin-top:2px;}
+.good-box{background:#f0fdf4;border:1px solid #86efac;border-left:3px solid #16a34a;border-radius:0 8px 8px 0;padding:12px 14px;margin-top:8px;}
+.bad-box{background:#fff8f5;border:1px solid #fdba74;border-left:3px solid #ea580c;border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:8px;}
+.ref-two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+#fab-group{position:fixed;bottom:18px;right:18px;z-index:1200;display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.help-fab{
+  position:relative;z-index:auto;
+  background:linear-gradient(135deg,#14110b 0%,#785a28 55%,#8f6b2e 100%);
+  border:1px solid rgba(134,239,172,.3);
+  color:#fff;border-radius:16px;padding:11px 8px;width:72px;min-width:72px;cursor:pointer;font-family:inherit;   
+  box-shadow:0 4px 20px rgba(120,90,40,.65);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  line-height:1.3;transition:transform .15s,box-shadow .15s;
+  animation:fabIn .55s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes fabIn{from{opacity:0;transform:scale(.3) rotate(-20deg);}to{opacity:1;transform:scale(1) rotate(0);}}
+.help-fab:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(120,90,40,.65);}
+.help-fab:active{transform:translateY(0);}
+.help-fab .fab-icon{font-size:20px;line-height:1;}
+.help-fab .fab-lbl{font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;}
+.help-fab .fab-sub{font-size:11px;opacity:.8;}
+
+@media(max-width:540px){ #fab-group{bottom:16px;right:12px;} .help-fab{padding:10px 8px;} }
+
+.fml-overlay{
+  position:fixed;inset:0;z-index:9000;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  animation:fmlFadeIn .2s ease-out;
+}
+.fml-overlay.hidden{display:none;}
+@keyframes fmlFadeIn{from{opacity:0}to{opacity:1}}
+
+.fml-box{
+  background:#fff;border-radius:20px;
+  width:100%;max-width:820px;
+  max-height:calc(100vh - 32px);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.38);
+  animation:fmlSlideUp .26s cubic-bezier(.34,1.5,.64,1);
+}
+@keyframes fmlSlideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.fml-hd{
+  background:linear-gradient(135deg,#14110b,#785a28,#8f6b2e);
+  color:#fff;padding:18px 20px 0;flex-shrink:0;
+}
+.fml-hd-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:10px;}
+.fml-hd-icon{width:38px;height:38px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fml-hd-icon svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.fml-hd-title{font-size:17px;font-weight:900;color:#fff;letter-spacing:-.02em;}
+.fml-hd-sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px;}
+.fml-close-btn{
+  background:rgba(255,255,255,.13);border:none;color:#fff;
+  border-radius:50%;width:34px;height:34px;flex-shrink:0;
+  cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;font-family:inherit;
+}
+.fml-close-btn:hover{background:rgba(255,255,255,.28);}
+.fml-close-btn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+
+.fml-itabs{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.fml-itabs::-webkit-scrollbar{display:none;}
+.fml-itab{
+  padding:10px 16px;border:none;background:transparent;
+  color:rgba(255,255,255,.6);font-size:12px;font-weight:700;
+  font-family:inherit;cursor:pointer;
+  white-space:nowrap;border-bottom:3px solid transparent;
+  transition:all .15s;flex-shrink:0;letter-spacing:-.01em;
+}
+.fml-itab:hover:not(.on){color:rgba(255,255,255,.88);}
+.fml-itab.on{color:#fff;border-bottom-color:#f1cd7c;}
+
+.fml-bd{
+  overflow-y:auto;padding:20px 20px 28px;flex:1;
+  -webkit-overflow-scrolling:touch;
+}
+.fml-bd::-webkit-scrollbar{width:5px;}
+.fml-bd::-webkit-scrollbar-thumb{background:#f1dfb5;border-radius:3px;}
+.fml-bd::-webkit-scrollbar-track{background:transparent;}
+
+.fml-panel{display:none;}
+.fml-panel.on{display:block;}
+
+.fml-sec-ttl{
+  font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  margin-bottom:10px;display:flex;align-items:center;gap:7px;
+  border-left:3px solid currentColor;padding-left:9px;
+  margin-top:18px;color:#785a28;
+}
+.fml-sec-ttl:first-child{margin-top:0;}
+.fml-sec-ttl.red{color:#e63312;}
+.fml-sec-ttl.green{color:#16a34a;}
+.fml-sec-ttl.gray{color:#64748b;}
+
+.fml-card{background:#f8fafc;border:1px solid #e4e9f0;border-radius:10px;padding:11px 13px;margin-bottom:8px;}
+.fml-card-ttl{font-size:12px;font-weight:800;color:#1a2744;margin-bottom:6px;}
+
+.fml-eq{
+  display:block;font-family:'Courier New',Courier,monospace;
+  font-size:12px;font-weight:700;color:#785a28;
+  background:#fbf6ea;border-radius:7px;
+  padding:8px 11px;margin:6px 0;
+  word-break:break-all;line-height:1.75;
+  border-left:3px solid #785a28;
+}
+.fml-eq.org{background:#fff7ed;color:#c2410c;border-left-color:#ea580c;}
+.fml-eq.grn{background:#fbf6ea;color:#785a28;border-left-color:#8f6b2e;}
+.fml-eq.red{background:#fef2f2;color:#dc2626;border-left-color:#dc2626;}
+.fml-note{font-size:11px;color:#64748b;margin-top:5px;line-height:1.8;}
+.fml-note b{color:#1a2744;}
+
+.fml-hi{border:1.5px solid #f1dfb5;background:#fbf6ea;border-radius:10px;padding:12px 13px;margin-bottom:8px;}
+.fml-hi.org{border-color:#fdba74;background:#fff7ed;}
+.fml-hi.grn{border-color:#f1cd7c;background:#fbf6ea;}
+.fml-hi.dark{background:linear-gradient(135deg,#785a28,#8f6b2e);border:none;color:#fff;}
+
+.fml-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;}
+
+.fml-tbl{width:100%;border-collapse:collapse;font-size:11px;border-radius:8px;overflow:hidden;margin-top:8px;}
+.fml-tbl th{background:#785a28;color:#fff;padding:7px 10px;text-align:center;font-weight:700;font-size:11px;}
+.fml-tbl td{padding:7px 10px;border-bottom:1px solid #e4e9f0;text-align:center;}
+.fml-tbl tr:last-child td{border-bottom:none;}
+.fml-tbl tr:nth-child(even) td{background:#f8fafc;}
+.fml-tbl td:first-child{font-weight:700;color:#1a2744;text-align:left;padding-left:13px;}
+.fml-tbl td:last-child{font-weight:800;color:#785a28;font-size:12px;}
+
+.fml-flow{width:100%;border-collapse:collapse;font-size:11px;}
+.fml-flow td{padding:8px 12px;border-bottom:1px solid #eef1f6;vertical-align:top;line-height:1.7;}
+.fml-flow td:first-child{font-weight:800;color:#785a28;white-space:nowrap;width:26px;text-align:center;}
+.fml-flow tr:last-child td{border-bottom:none;}
+
+.fml-timeline{display:flex;gap:0;margin:10px 0;border-radius:10px;overflow:hidden;border:1.5px solid #dde3ed;}
+.fml-tl-item{flex:1;padding:12px 10px;text-align:center;position:relative;}
+.fml-tl-item:not(:last-child)::after{content:'→';position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:14px;color:#94a3b8;z-index:1;}
+.fml-tl-item.o1{background:#f97316;color:#fff;}
+.fml-tl-item.c1{background:#06b6d4;color:#fff;}
+.fml-tl-item.o2{background:#ea580c;color:#fff;}
+.fml-tl-num{font-size:20px;font-weight:900;opacity:.6;line-height:1;}
+.fml-tl-label{font-size:11px;font-weight:800;margin-top:3px;line-height:1.3;}
+.fml-tl-desc{font-size:11px;opacity:.8;margin-top:4px;line-height:1.4;}
+
+.fml-footer{
+  flex-shrink:0;padding:13px 20px;
+  border-top:1px solid #eef1f6;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#f8fafd;
+}
+.fml-footer-note{font-size:11px;color:#94a3b8;font-weight:600;}
+.fml-footer-close{
+  background:#785a28;color:#fff;border:none;
+  padding:9px 22px;border-radius:8px;font-size:13px;font-weight:800;
+  cursor:pointer;font-family:inherit;transition:background .15s;letter-spacing:-.01em;
+}
+.fml-footer-close:hover{background:#5c4420;}
+
+@media(min-width:641px) and (max-width:1024px){
+  .two-col{grid-template-columns:1fr;}
+  .three-col{grid-template-columns:1fr 1fr;}
+  .rate-grid{grid-template-columns:1fr 1fr;}
+  .ref-two-col{grid-template-columns:1fr;}
+  .fml-box{max-width:88vw;max-height:90vh;}
+  .fml-g2{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  .main-wrap{padding:14px 10px 90px;}
+  .total-banner{flex-direction:column;align-items:flex-start;padding:14px 16px;gap:6px;}
+  .total-banner-right{text-align:left;}
+  .total-banner-amount{font-size:22px;}
+  .two-col{grid-template-columns:1fr;}
+  .three-col{grid-template-columns:1fr;}
+  .grid-2{grid-template-columns:1fr;}
+  .rate-grid{grid-template-columns:1fr;}
+  .ref-two-col{grid-template-columns:1fr;}
+  .card{padding:14px;}
+  
+  .fml-overlay{padding:0;align-items:flex-end;}
+  .fml-box{border-radius:20px 20px 0 0;max-height:92vh;animation:fmlMobile .3s cubic-bezier(.34,1.2,.64,1);}
+  @keyframes fmlMobile{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .fml-hd{padding:14px 15px 0;}
+  .fml-bd{padding:15px 15px 36px;}
+  .fml-itab{padding:9px 12px;font-size:11px;}
+  .fml-g2{grid-template-columns:1fr;}
+  .fml-timeline{flex-direction:column;}
+  .fml-tl-item:not(:last-child)::after{content:'↓';position:absolute;bottom:-12px;right:50%;transform:translateX(50%);font-size:12px;}
+}
+@media(min-width:1025px){
+  .fml-box{max-width:820px;}
+}
+
+.pwa-install-banner{position:fixed;bottom:16px;left:16px;right:16px;z-index:9999;background:linear-gradient(135deg,#785a28 0%,#3d2e15 100%);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 32px rgba(0,0,0,.3);animation:pwaSlideUp .4s ease-out;}
+@keyframes pwaSlideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.pwa-install-banner img{width:48px;height:48px;border-radius:12px;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.3);}
+.pwa-banner-text{flex:1;min-width:0;}
+.pwa-banner-title{color:#fff;font-size:13px;font-weight:800;}
+.pwa-banner-desc{color:#f1cd7c;font-size:11px;font-weight:600;margin-top:4px;}
+.pwa-banner-btns{display:flex;gap:8px;flex-shrink:0;}
+.pwa-btn-dismiss{color:rgba(255,255,255,.6);font-size:11px;font-weight:700;padding:8px 12px;border:none;background:transparent;cursor:pointer;border-radius:8px;font-family:inherit;}
+.pwa-btn-install{background:#fff;color:#785a28;font-size:11px;font-weight:900;padding:8px 16px;border:none;border-radius:8px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);font-family:inherit;}
+@media print{.pwa-install-banner{display:none!important;}}
+@media(max-width:480px){.pwa-banner-btns{flex-direction:column;gap:6px;}.pwa-btn-dismiss,.pwa-btn-install{text-align:center;}}
+
+</style>
+<style id="mm-r24b">
+.a4-tbl{border-collapse:separate;border-spacing:0;border:0;}
+.a4-tbl th{border:0;border-right:1px solid #3a4a5e;border-bottom:1px solid #3a4a5e;}
+.a4-tbl th:first-child{border-left:1px solid #3a4a5e;}
+.a4-tbl tr:first-child th{border-top:1px solid #3a4a5e;}
+.a4-tbl td{border:0;border-right:1px solid #3a4a5e;border-bottom:1px solid #3a4a5e;}
+.a4-tbl td:first-child{border-left:1px solid #3a4a5e;}
+.a4-tbl tr:first-child td{border-top:1px solid #3a4a5e;}
+</style>
+<style id="mm-foot-css">
+footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;background:#fff;padding:20px;margin-top:10px}
+.mm-foot .foot-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.mm-foot .foot-nm{font-weight:900;font-size:13px;color:#785a28;letter-spacing:.06em}
+.mm-foot .foot-desc{font-size:11px;color:#64748b;line-height:1.6}
+.mm-foot .foot-copy{font-size:11px;color:#64748b;font-family:'DM Mono',ui-monospace,monospace}
+@media print{footer.mm-foot{display:none!important}}
+</style>
+<style id="site-css">
+.mb8{margin-bottom:8px;}.mb12{margin-bottom:12px;}
+.sif-hint{font-size:10.5px;color:#94a3b8;margin-top:4px;line-height:1.45;}
+.sif-step{display:flex;gap:11px;align-items:flex-start;background:#f8fafc;border:1.5px solid #e4e9f0;border-left:4px solid #785a28;border-radius:10px;padding:13px 14px;margin-bottom:9px;}
+.sif-num{min-width:30px;height:30px;background:linear-gradient(135deg,#785a28,#3d2e15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;flex-shrink:0;}
+.sif-st{font-size:12px;font-weight:900;color:#785a28;margin-bottom:5px;}
+.sif-sd{font-size:11px;color:#374151;line-height:1.85;}
+.sif-rt{font-size:12px;font-weight:800;color:#785a28;margin-bottom:4px;}
+.sif-rd{font-size:11px;color:#64748b;line-height:1.7;}
+.sif-ref-tbl{width:100%;border-collapse:collapse;font-size:11.5px;min-width:520px;}
+.sif-ref-tbl th,.sif-ref-tbl td{border:1px solid #e4e9f0;padding:5px 8px;text-align:center;}
+.sif-ref-tbl thead th{background:#f6ecd6;color:#785a28;font-weight:800;}
+.sif-ref-tbl td.l{text-align:left;}
+
+.a4-page.sif-a4{height:auto;min-height:1123px;overflow:visible;}
+.a4-sub{font-size:12.5px;font-weight:900;color:#785a28;margin:10px 0 6px;flex-shrink:0;}
+.a4-note{font-size:10px;color:#475569;line-height:1.65;margin:5px 0 4px;flex-shrink:0;}
+.a4-law{font-size:10.5px;color:#334155;line-height:1.8;border:1px solid #dde3ed;border-radius:4px;padding:8px 12px;flex-shrink:0;}
+.sif-tbl{margin-bottom:4px;}
+.sif-tbl th,.sif-tbl td{height:26px;font-size:10.5px;padding:3px 6px;}
+.sif-tbl thead th{font-size:10.5px;height:28px;}
+@media print{
+  .a4-page.sif-a4{height:auto!important;min-height:0!important;display:block!important;}    
+  .sif-tbl{break-inside:auto!important;page-break-inside:auto!important;}
+  .a4-sub{break-after:avoid;page-break-after:avoid;}
+  .a4-page.sif-a4 .a4-top-bar,.a4-page.sif-a4 .a4-bot-bar{display:none!important;}
+  .a4-page.sif-a4{border:none!important;border-top:6px solid #785a28!important;border-bottom:6px solid #785a28!important;
+    padding:4mm 0 3mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+  .a4-law{break-inside:avoid;page-break-inside:avoid;}
+  .fm-tailkeep{break-inside:avoid;page-break-inside:avoid;}  
+}
+.card .vat-toggle span{font-size:12.5px;line-height:1.55;}
+
+.st-tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.st-tbl th{background:#f6ecd6;color:#785a28;font-weight:800;padding:6px 6px;border:1px solid #eadfc8;font-size:11.5px;}
+.st-tbl td{border:1px solid #eef1f6;padding:5px 6px;vertical-align:top;}
+.st-tbl td.c{text-align:center;}
+.st-wrap{overflow-x:auto;}
+.col-stack,.col-stack>.card{min-width:0;}
+.st-badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;color:#fff;white-space:nowrap;}
+.st-badge.ok{background:#16a34a;}.st-badge.warn{background:#d97706;}.st-badge.bad{background:#dc2626;}.st-badge.info{background:#64748b;}
+.st-alert{border:1px solid #fdba74;background:#fff8f1;border-left:4px solid #ea580c;border-radius:0 8px 8px 0;padding:8px 11px;font-size:12px;color:#7c2d12;line-height:1.6;margin-top:8px;}
+.st-alert.info{border-color:#cbd5e1;background:#f8fafc;border-left-color:#64748b;color:#334155;}
+.st-save{font-size:11px;color:#16a34a;font-weight:800;}
+.st-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:8px;border:none;background:#785a28;color:#fff;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.st-btn:hover{background:#5c4420;}
+.st-btn.ghost{background:#fbf6ea;color:#785a28;border:1px solid #e6d3a8;}
+.st-btn.ghost:hover{background:#f6ecd6;}
+.st-btn:disabled{opacity:.45;cursor:not-allowed;}
+@media(max-width:480px){ .st-tbl{font-size:11px;} .st-tbl th,.st-tbl td{padding:4px 4px;} }
+
+.fm-search{display:flex;gap:8px;}
+.fm-search .fire-input{flex:1;min-width:0;}
+.fm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;}
+.fm-chip{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid #e6d3a8;background:#fff;color:#785a28;cursor:pointer;font-family:inherit;}
+.fm-chip.on{background:#785a28;color:#fff;border-color:#785a28;}
+.fm-cats{display:flex;flex-direction:column;gap:5px;max-height:520px;overflow-y:auto;margin-top:6px;}
+.fm-cat{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 11px;border:1px solid #e4e9f0;border-radius:8px;background:#fff;font-size:12.5px;font-weight:800;color:#1a2744;cursor:pointer;font-family:inherit;}
+.fm-cat:hover{border-color:#d8ac50;background:#fffbf2;}
+.fm-cat.on{border-color:#785a28;background:#fbf6ea;}
+.fm-cat .pt{font-size:10.5px;font-weight:800;color:#785a28;background:#f6ecd6;border-radius:5px;padding:1px 6px;white-space:nowrap;}
+.fm-cat .d{font-size:10.5px;color:#64748b;font-weight:600;display:block;margin-top:2px;}
+.fm-cat .n{margin-left:auto;font-size:11px;color:#64748b;font-weight:800;white-space:nowrap;}
+.fm-cat>span:nth-child(2){min-width:0;}
+.fm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;}
+.fm-item{position:relative;border:1.5px solid #e4e9f0;border-radius:10px;padding:9px 11px 9px 36px;background:#fff;cursor:pointer;min-width:0;}
+.fm-item:hover{border-color:#d8ac50;}
+.fm-item.on{border-color:#785a28;background:#fbf6ea;box-shadow:0 0 0 2px rgba(120,90,40,.12);}
+.fm-item input{position:absolute;left:11px;top:11px;width:17px;height:17px;accent-color:#785a28;}
+.fm-item .t{font-size:12.5px;font-weight:900;color:#1a2744;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+.fm-item .m{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;align-items:center;}
+.fm-item .pr{font-size:11px;color:#475569;margin-top:4px;line-height:1.5;}
+
+.fm-item.ph{padding-right:82px;min-height:62px;}
+.fm-item .fm-th{position:absolute;right:8px;top:8px;width:66px;height:50px;object-fit:cover;border-radius:6px;border:1px solid #e4e9f0;background:#f1f5f9;}
+.fm-fig{display:flex;gap:12px;align-items:flex-start;margin:0 0 9px;padding:8px;border:1px solid #eee3cc;border-radius:10px;background:#fffdf8;}
+.fm-fig .fm-ph,.fm-fig .fm-svg{flex:0 0 168px;width:168px;height:126px;border-radius:7px;overflow:hidden;background:#f1f5f9;}
+.fm-fig .fm-ph{object-fit:cover;border:1px solid #e4e9f0;}
+.fm-fig .fm-svg svg{display:block;width:100%;height:100%;}
+.fm-fig figcaption{font-size:11px;color:#475569;line-height:1.55;min-width:0;}
+.fm-fig figcaption b{display:block;color:#785a28;font-size:10.5px;font-weight:900;margin-bottom:1px;}
+.fm-fig figcaption span{display:block;color:#64748b;}
+.fm-fig figcaption .cr{font-size:10px;color:#94a3b8;overflow-wrap:anywhere;}
+.fm-fig figcaption a{color:#785a28;}
+.fm-cmp thead .fm-thp{display:block;width:100%;max-width:150px;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:6px;margin:0 0 5px;border:1px solid #e4d3ad;}
+.fm-cmp thead .fm-thp.none{display:flex;align-items:center;justify-content:center;background:#f8fafc;border:1px dashed #d6dde8;color:#94a3b8;font-size:10px;font-weight:700;}
+.sif-ref-tbl .fm-rth{display:block;width:64px;height:48px;object-fit:cover;border-radius:4px;}
+.fm-imgerr{display:flex!important;align-items:center;justify-content:center;text-align:center;background:#f8fafc;border:1px dashed #d6dde8;color:#94a3b8;font-size:9.5px;font-weight:700;line-height:1.3;padding:2px;box-sizing:border-box;}
+@media (max-width:600px){.fm-fig{flex-direction:column;}.fm-fig .fm-ph,.fm-fig .fm-svg{flex-basis:auto;width:100%;max-width:320px;height:auto;aspect-ratio:4/3;}}
+.fm-cmp thead .fm-thc{display:block;max-width:150px;font-size:9px;font-weight:600;color:#94a3b8;line-height:1.25;margin:-3px 0 5px;}   
+@media print{.fm-fig,.fm-th,.fm-thp,.fm-thc{display:none!important;}}
+.fm-item .pr b{color:#16a34a;}.fm-item .pr i{color:#b45309;font-style:normal;font-weight:800;}
+.fb{display:inline-block;font-size:10.5px;font-weight:900;border-radius:5px;padding:1px 7px;white-space:nowrap;border:1px solid transparent;}
+.fb.g1{background:#dcfce7;color:#166534;border-color:#86efac;}
+.fb.g2{background:#ccfbf1;color:#115e59;border-color:#5eead4;}
+.fb.g3{background:#fef3c7;color:#92400e;border-color:#fcd34d;}
+.fb.g4{background:#fee2e2;color:#991b1b;border-color:#fca5a5;}
+.fb.g0{background:#f1f5f9;color:#475569;border-color:#cbd5e1;}
+.fb.gx{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd;}
+.fb.gw{background:#fff7ed;color:#9a3412;border-color:#fdba74;}   
+.fm-w{margin:0;padding-left:0;list-style:none;}
+.fm-w li{margin:0 0 4px;line-height:1.5;font-size:12px;}
+.fm-w li .fb{font-size:9.5px;padding:0 5px;margin-right:2px;}
+tr.wrow td{background:#fffbf5;}
+@media print{tr.wrow td{background:none;}.fm-w li{font-size:inherit;margin-bottom:2px;}}
+.fm-pl{width:100%;min-width:520px;border-collapse:collapse;font-size:11.5px;}
+.fm-pl th{background:#f6ecd6;color:#785a28;font-weight:800;padding:5px 6px;border:1px solid #e7dcc4;white-space:nowrap;}
+.fm-pl td{padding:4px 6px;border:1px solid #eee5d3;text-align:center;vertical-align:top;}
+.fm-pl td.l{text-align:left;}.fm-pl td.r{text-align:right;white-space:nowrap;}
+.fm-pl .si{display:block;color:#64748b;font-size:10.5px;}
+.fb.lp{background:#fff;color:#785a28;border-color:#e6d3a8;}
+.fm-res{display:flex;flex-direction:column;gap:5px;margin-top:8px;max-height:300px;overflow-y:auto;}
+.fm-res button{display:flex;gap:8px;align-items:center;text-align:left;padding:7px 10px;border:1px solid #e4e9f0;border-radius:8px;background:#fff;font-size:12px;font-weight:700;color:#1a2744;cursor:pointer;font-family:inherit;}
+.fm-res button:hover{border-color:#d8ac50;background:#fffbf2;}
+.fm-res .c{font-size:10.5px;color:#785a28;font-weight:800;white-space:nowrap;}
+.fm-res .h{font-size:10.5px;color:#64748b;font-weight:600;margin-left:auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fm-cmp{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}  
+.fm-cmp th,.fm-cmp td{border:1px solid #e4e9f0;padding:6px 7px;vertical-align:top;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;}
+.fm-cmp thead th{background:#f6ecd6;color:#785a28;font-weight:900;font-size:12px;}
+.fm-cmp th.lbl{background:#fbf8f1;color:#5c4420;font-weight:800;text-align:left;font-size:11.5px;width:120px;}
+.fm-cmp tr.dif td{background:#fffbeb;}
+.fm-cmp tr.dif th.lbl{border-left:3px solid #d97706;}
+.fm-cmp .si{display:block;font-size:10.5px;color:#0f766e;font-weight:800;margin-top:2px;}
+.fm-cmp .na{color:#cbd5e1;}
+.fm-cmp ul{margin:0;padding-left:15px;}
+.fm-cmp tr.sec th{background:#785a28;color:#fff;text-align:left;font-size:11.5px;}
+.fm-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;}
+.fm-empty{padding:18px;text-align:center;color:#94a3b8;font-size:12.5px;font-weight:700;border:1.5px dashed #e4e9f0;border-radius:10px;}
+.fm-price{font-size:12px;line-height:1.65;color:#334155;}
+.fm-price .h{font-weight:900;color:#785a28;}
+.fm-scope{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:800;color:#475569;}
+.fm-scope select{padding:5px 8px;font-size:12px;border-radius:7px;border:1px solid #cbd5e1;font-family:inherit;}
+
+.a4-cmp{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:4px;}
+.a4-cmp th,.a4-cmp td{border:1px solid #c9d2de;font-size:9.5px;padding:3px 5px;line-height:1.45;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere;}
+.a4-cmp thead th{background:#f6ecd6;color:#5c4420;font-weight:900;font-size:10px;text-align:center;vertical-align:middle;}
+.a4-cmp th.lbl{background:#fbf8f1;color:#3d2e15;font-weight:800;text-align:left;width:92px;}
+.a4-cmp .si{display:block;color:#0f766e;font-weight:800;}
+.a4-cat{font-size:11.5px;font-weight:900;color:#3d2e15;margin:8px 0 4px;padding-left:6px;border-left:4px solid #785a28;flex-shrink:0;}
+@media print{ .a4-cmp tr{break-inside:avoid;page-break-inside:avoid;} .a4-cat{break-after:avoid;page-break-after:avoid;} }
+
+.a4-page.sif-a4 .a4-sub{margin:7px 0 4px;}
+.a4-page.sif-a4 .a4-note{margin:3px 0 2px;line-height:1.55;}
+.a4-page.sif-a4 .a4-law{padding:6px 10px;line-height:1.6;}
+.a4-page.sif-a4 .a4-sign{padding-top:4px;}
+.a4-page.sif-a4 .a4-sign-submit{margin-bottom:3px;}
+.a4-page.sif-a4 .a4-sign-date{margin-bottom:4px;}
+.a4-page.sif-a4 .a4-footer{margin-top:5px;}
+.fm-tailkeep{flex-shrink:0;}   
+
+html:not(.lk55-ok) body > *:not(#lock55):not(script){display:none!important;}
+html.lk55-ok #lock55{display:none!important;}
+#lock55{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#f6ecd6,#fff 55%);}
+.lk55-box{width:100%;max-width:340px;background:#fff;border:1.5px solid #e4e9f0;border-top:5px solid #785a28;border-radius:14px;padding:26px 22px 18px;text-align:center;box-shadow:0 10px 30px rgba(61,46,21,.12);}
+.lk55-ic{font-size:30px;margin-bottom:6px;}
+.lk55-t{font-size:17px;font-weight:900;color:#785a28;margin-bottom:6px;}
+.lk55-s{font-size:12.5px;color:#475569;line-height:1.55;margin-bottom:14px;}
+.lk55-in{width:100%;box-sizing:border-box;font-size:18px;letter-spacing:.3em;text-align:center;padding:11px;border:1.5px solid #cbd5e1;border-radius:10px;}
+.lk55-in:focus{outline:none;border-color:#785a28;box-shadow:0 0 0 3px rgba(120,90,40,.15);}
+.lk55-rm{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#475569;margin:10px 0 12px;}
+.lk55-btn{width:100%;padding:11px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#785a28,#3d2e15);border:0;border-radius:10px;cursor:pointer;}
+.lk55-err{min-height:18px;font-size:12.5px;color:#b91c1c;font-weight:700;margin-top:8px;}
+.lk55-f{font-size:10.5px;color:#94a3b8;margin-top:6px;}
+@media print{ html:not(.lk55-ok) body *{display:none!important;} }
+
+.lcc-req{display:inline-block;font-size:10.5px;background:#fee2e2;color:#b91c1c;padding:0 5px;border-radius:3px;font-weight:800;margin-left:2px;}
+.lcc-bad{border-color:#dc2626!important;background:#fff7f7!important;}
+.lcc-warn{display:block;color:#b45309;font-weight:700;line-height:1.6;}
+.lcc-mut{font-weight:600;color:#94a3b8;font-size:11px;}
+.mb6{margin-bottom:6px;}
+.lcc-crit{display:grid;grid-template-columns:1fr 84px 34px;gap:6px;margin-bottom:6px;}
+.lcc-x{padding:6px 8px;}
+.lcc-ihead{display:grid;grid-template-columns:2fr 1fr 80px;gap:10px;margin-bottom:10px;}
+.lcc-alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:10px;}
+.lcc-alt{border:1px solid #e6d3a8;border-radius:10px;padding:10px;background:#fffdf8;min-width:0;}
+.lcc-alt.base{background:#f8fafc;border-color:#cbd5e1;}
+.lcc-alt-h{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+.lcc-alt-h .fire-input{flex:1;min-width:0;}
+.lcc-tag{flex-shrink:0;font-size:11px;font-weight:900;color:#fff;background:#785a28;border-radius:5px;padding:3px 7px;}
+.lcc-alt.base .lcc-tag{background:#475569;}
+.lcc-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.lcc-reps{margin-top:8px;padding-top:8px;border-top:1px dashed #e2e8f0;}
+.lcc-rep{display:grid;grid-template-columns:1.6fr .8fr .8fr 1fr 34px;gap:4px;margin-bottom:4px;}
+.lcc-rep .fire-input{padding:6px 7px;font-size:12.5px;min-width:0;}
+.lcc-rep-h{margin-bottom:2px;font-size:10.5px;color:#64748b;font-weight:700;}
+.lcc-rep-h span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lcc-src{font-size:10.5px;color:#64748b;margin:-2px 0 5px 2px;line-height:1.4;}
+.lcc-rep-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;}
+.lcc-pre{flex:1;min-width:150px;font-size:12px;padding:6px;}
+.lcc-sc{margin-top:8px;padding-top:8px;border-top:1px dashed #e2e8f0;}
+.lcc-scg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:5px;}
+.lcc-scg label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#475569;font-weight:700;min-width:0;}
+.lcc-scg label span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lcc-scg .fire-input{padding:5px 6px;font-size:12.5px;}
+.st-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;}
+.st-table th,.st-table td{border-bottom:1px solid #eef1f6;padding:6px 8px;text-align:right;white-space:nowrap;}
+.st-table thead th{background:#f6ecd6;color:#5c4420;font-weight:900;text-align:center;}
+.st-table tbody th{text-align:left;color:#334155;font-weight:700;background:#fbf8f1;}
+.st-table .pk{background:#fffbeb;}
+.st-table tr.tot td,.st-table tr.tot th{border-top:2px solid #d8ac50;}
+.lcc-rt{margin-top:6px;}
+.lcc-up{color:#15803d;font-weight:800;}
+.lcc-dn{color:#b91c1c;font-weight:800;}
+.total-banner-amount.lcc-neg,.total-banner-sub.lcc-neg,#sb-save.lcc-neg{color:#fca5a5 !important;}   
+.lcc-note{font-size:12px;color:#475569;margin-top:6px;line-height:1.55;}
+.lcc-ve{margin-top:10px;border-top:1px dashed #e2e8f0;padding-top:8px;}
+.lcc-ve summary{cursor:pointer;font-weight:800;color:#785a28;font-size:13px;margin-bottom:8px;}
+.lcc-ta{min-height:64px;resize:vertical;font-family:inherit;line-height:1.5;}
+.lcc-del{padding:5px 10px;font-size:11.5px;}
+.lcc-item .st-wrap{overflow-x:auto;}
+
+.lcc-a4 td{text-align:right;white-space:normal;}
+.lcc-a4 td.l{text-align:left;}
+.lcc-a4 tr.pk td{background:#fffbeb;}
+.lcc-a4 .u{color:#64748b;font-size:9px;}
+.lcc-form th{text-align:center;}
+.lcc-form tbody th:not(.lbl){background:#f6ecd6;color:#5c4420;font-weight:900;}
+.lcc-form td{text-align:center;}
+.lcc-form td.l{text-align:left;}
+.lcc-sens td{text-align:center;}
+.lcc-chart{margin:4px 0 6px;border:1px solid #e2e8f0;border-radius:4px;padding:4px 6px 2px;break-inside:avoid;page-break-inside:avoid;}
+.lcc-lgw{display:flex;flex-wrap:wrap;gap:10px;font-size:9.5px;color:#334155;padding:2px 0 3px 56px;}
+.lcc-lg{display:inline-flex;align-items:center;gap:4px;}
+.lcc-lg i{display:inline-block;width:18px;height:0;}
+.lcc-a4warn{color:#b45309;font-weight:700;}
+@media(max-width:640px){
+  .lcc-ihead{grid-template-columns:1fr 1fr;}
+  .lcc-ihead>div:first-child{grid-column:1/-1;}
+  .lcc-g2{grid-template-columns:1fr;}
+  .lcc-rep{grid-template-columns:1fr 1fr 1fr 34px;}
+  .lcc-rep .fire-input:first-child,.lcc-rep-h span:first-child{grid-column:1/-1;}
+}
+</style>
+</head>
+<body>
+
+<div id="lock55" role="dialog" aria-modal="true" aria-labelledby="lk55T">
+  <form class="lk55-box" onsubmit="return lk55Try(event)">
+    <div class="lk55-ic">🔒</div>
+    <div class="lk55-t" id="lk55T">MANMIN LCC · VE 대안 비교</div>
+    <div class="lk55-s">허가받은 이용자 전용 도구입니다. 비밀번호를 입력하세요.</div>
+    <input type="password" id="lk55Pw" class="lk55-in" inputmode="numeric" autocomplete="off" aria-label="비밀번호" autofocus/>
+    <label class="lk55-rm"><input type="checkbox" id="lk55Rm" checked/> 이 기기에서 기억</label>
+    <button type="submit" class="lk55-btn">열기</button>
+    <div class="lk55-err" id="lk55Err" aria-live="polite"></div>
+    <div class="lk55-f">ARCHITECT KIM MANMIN · 이용 문의는 도구 관리자에게</div>
+  </form>
+</div>
+<script>var LK55_H="51bc51221b0876dc24a211c0da03e5e959f096284819dd11f2f976fa7f246d61",LK55_K="MANMIN_LCC56_GATE";function lk55Try(e){e.preventDefault();var t=document.getElementById("lk55Pw").value,n=document.getElementById("lk55Err");return window.crypto&&crypto.subtle?(crypto.subtle.digest("SHA-256",(new TextEncoder).encode("MANMIN-fin55|"+t)).then(function(e){var t=Array.prototype.map.call(new Uint8Array(e),function(e){return("0"+e.toString(16)).slice(-2)}).join("");if(t===LK55_H){try{(document.getElementById("lk55Rm").checked?localStorage:sessionStorage).setItem(LK55_K,t)}catch(e){}document.documentElement.classList.add("lk55-ok"),"function"==typeof scaleA4&&setTimeout(scaleA4,60)}else n.textContent="비밀번호가 맞지 않습니다.",document.getElementById("lk55Pw").select()}),!1):(n.textContent="이 환경에서는 잠금을 풀 수 없습니다(https 주소로 여십시오).",!1)}!function(){var e=null;try{e=localStorage.getItem(LK55_K)||sessionStorage.getItem(LK55_K)}catch(e){}e===LK55_H&&document.documentElement.classList.add("lk55-ok")}();</script>
+
+<div id="fab-group" class="no-print">
+  <button class="help-fab" onclick="openModal()" title="LCC · VE 안내" aria-label="LCC · VE 안내 열기">
+    <span class="fab-icon">⚖️</span>
+    <span class="fab-lbl">LCC</span>
+    <span class="fab-sub">안내</span>
+  </button>
+</div>
+
+<div class="fml-overlay hidden no-print" id="fmlOverlay" role="dialog" aria-modal="true" aria-labelledby="fmlTitle">
+  <div class="fml-box" id="fmlBox">
+    <div class="fml-hd">
+      <div class="fml-hd-row">
+        <div class="fml-hd-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><line x1="4" y1="7" x2="20" y2="7"/><path d="M4 7l-3 7h6z"/><path d="M20 7l-3 7h6z"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div class="fml-hd-title" id="fmlTitle">LCC · VE 대안 비교 안내</div>
+          <div class="fml-hd-sub">생애주기비용(LCC) 현재가치 비교 · 설계VE 제안서(별지 제7호 형식) · MANMIN Ver-6.1</div>
+        </div>
+        <button class="fml-close-btn" onclick="closeModal()" aria-label="닫기">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="fml-itabs">
+        <button class="fml-itab on" data-sec="sec-howto" onclick="switchSec(this)">🧭 이용방법</button>
+        <button class="fml-itab" data-sec="sec-calc" onclick="switchSec(this)">🧮 계산 방법</button>
+        <button class="fml-itab" data-sec="sec-data" onclick="switchSec(this)">근거 · 주의</button>
+      </div>
+    </div>
+    <div class="fml-bd">
+      <div class="fml-panel on" id="sec-howto">
+        <div class="fml-sec-ttl">이용 순서</div>
+        <div class="sif-step"><div class="sif-num">1</div><div><div class="sif-st">분석 조건</div><div class="sif-sd">분석기간(년)과 할인율(실질, %)을 넣습니다. 할인율은 기본값이 없습니다 — 발주처 기준 · 사업 지침 등 쓰는 값의 출처를 함께 적으십시오. 「예타 사회적 할인율 4.5% 넣기」는 「예비타당성조사 수행 총괄지침」 제50조제1항 값을 참고로 넣는 단추입니다(설계VE 할인율을 정한 조문은 아님).</div></div></div>
+        <div class="sif-step"><div class="sif-num">2</div><div><div class="sif-st">비교 항목 · 대안</div><div class="sif-sd">항목(예: 지붕 방수)마다 수량 · 단위를 넣고 대안을 2 ~ 4개 만듭니다. 첫 번째 대안이 원안(개선 전)입니다. 대안마다 초기 단가(직접비) · 제경비율 · 수선 계획 · 연간 유지비를 넣습니다. 총공사비 T 를 넣으면 가치점수를 사업 전체 기준으로 셉니다.</div></div></div>
+        <div class="sif-step"><div class="sif-num">3</div><div><div class="sif-st">수선 계획</div><div class="sif-sd">「＋ 수선 줄」로 주기(년) · 수선율(%)을 넣거나 「별표 1에서 추가」로 공동주택 장기수선계획 수립기준의 주기 · 수선율을 불러옵니다(공동주택 외 용도는 참고값).</div></div></div>
+        <div class="sif-step"><div class="sif-num">4</div><div><div class="sif-st">가치 평가 · 출력</div><div class="sif-sd">성능 평가 항목 · 가중치와 대안별 점수(0 ~ 10)를 넣으면 성능점수 P · 가치점수 V · 가치향상도가 나옵니다. 「📄 출력」에서 LCC 분석서 또는 VE 제안서(별지 제7호 형식)를 고릅니다.</div></div></div>
+      </div>
+      <div class="fml-panel" id="sec-calc">
+        <div class="fml-sec-ttl">현재가치 LCC</div>
+        <div class="fml-note">LCC = 초기비 + Σ 수선비(t) ÷ (1+r)<sup>t</sup> + 연간비 × 연금현가계수 + 철거비 ÷ (1+r)<sup>N</sup> − 잔존가치 ÷ (1+r)<sup>N</sup></div>
+        <span class="fml-eq">연금현가계수 = [(1+r)<sup>N</sup> − 1] ÷ [r(1+r)<sup>N</sup>] · r = 0 이면 N</span>
+        <div class="fml-note">· 수선은 주기의 배수 해(t = c, 2c, …)에 하되 <b>분석 마지막 해(N)에는 하지 않고</b> 잔존가치로 셈합니다. · 같은 해에 전면 교체(수선율 100%)가 있으면 부분 수선은 뺍니다. · 잔존가치 = 마지막 설치(처음 또는 마지막 전면 교체) 비용 × 남은 수명 비율(정액). · 가격은 기준연도 불변가격(실질), 할인율은 실질 할인율입니다.</div>
+        <div class="fml-sec-ttl" style="margin-top:12px;">가치 평가</div>
+        <div class="fml-note">성능점수 P = Σ(가중치 × 점수) ÷ Σ가중치 × 10 (100점 만점) · 가치점수 V = P ÷ C<sub>rel</sub> — 총공사비 T 가 있으면 C<sub>rel</sub> = (T − 초기비 절감 + 대안 유지관리비) ÷ (T + 원안 유지관리비)(사업 전체 기준, 별지 제7호 주), 없으면 대안 LCC ÷ 원안 LCC · 원안 5점 고정이면 P1 = 50 · 가치향상도 = (V<sub>2</sub> − V<sub>1</sub>) ÷ V<sub>1</sub> × 100% · 절감율 = (L<sub>1</sub> − L<sub>2</sub>) ÷ L<sub>1</sub> × 100%</div>
+      </div>
+      <div class="fml-panel" id="sec-data">
+        <div class="fml-sec-ttl">근거</div>
+        <div class="fml-note">· 「설계공모, 기본설계 등의 시행 및 설계의 경제성 등 검토에 관한 지침」(국토교통부고시 제2021-981호) 제2조제14호 · 제16호(생애주기비용 정의) · 제54조제3항제2호 · 별지 제7호 서식<br>· 「건설기술 진흥법 시행령」 제75조(설계의 경제성등 검토)<br>· 「공동주택관리법 시행규칙」 별표 1 장기수선계획의 수립기준(수선주기 · 수선율 프리셋)</div>
+        <div class="fml-sec-ttl red">주의</div>
+        <div class="fml-note">· 할인율 · 단가 · 주기는 결과를 크게 바꿉니다 — 출력물의 민감도 표를 함께 보십시오.<br>· 별표 1은 공동주택 공용부분 장기수선 기준입니다. 다른 용도 · 전용부분 마감에는 근거가 아니며 참고값입니다.<br>· 이 도구는 대안 비교를 돕는 계산 도구이며, 설계VE 제안의 채택 여부는 지침 절차(검토조직 · 발주청 결정)를 따릅니다.</div>
+      </div>
+    </div>
+    <div class="fml-footer">
+      <div class="fml-footer-note">※ 근거 lawmcp 조회 2026-12-09</div>
+      <button class="fml-footer-close" onclick="closeModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="hdr-shell">
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-logo">
+      <div class="brand-texts">
+        <div class="hdr-eyebrow">Life Cycle Cost · 생애주기비용 · 설계VE 대안 비교</div>
+        <h1 class="hdr-h1">LCC · VE 대안 비교</h1>
+        <div class="hdr-sub">
+          초기비 + 수선 · 교체 + 유지비 − 잔존가치 → 현재가치 비교 → 분석서 · 제안서 A4
+          <span class="hdr-manmin">MANMIN · Ver-6.1</span>
+        </div>
+      </div>
+    </div>
+    <div class="hdr-right-wrap">
+      <div class="hdr-right"><strong>설계VE 지침</strong><br/>별지 제7호 형식 제안서<br/>공동주택 장기수선 별표 1<br/><em>[2026-12-09 확인]</em></div>
+    </div>
+  </div>
+</header>
+<nav class="tab-bar">
+  <div class="tab-bar-inner">
+    <button class="tb tab-btn active" data-tab="input" onclick="switchTab('input')">⚖️ 조건 · 대안</button>
+    <button class="tb tab-btn" data-tab="result" onclick="switchTab('result')">📄 출력</button>
+    <button class="tb tab-btn" data-tab="reference" onclick="switchTab('reference')">📊 근거 · 기준표</button>
+  </div>
+</nav>
+</div>
+<div class="sum-bar-wrap no-print">
+  <div class="sum-bar">
+    <span class="sum-item">🗂️ 항목: <b id="sb-items">—</b></span>
+    <span class="sum-item">⏳ 기간: <b id="sb-n">—</b></span>
+    <span class="sum-item">％ 할인율: <b id="sb-r">—</b></span>
+    <span class="sum-item">💴 절감: <b id="sb-save">—</b></span>
+  </div>
+</div>
+
+<main class="main-wrap">
+  
+  <div id="tab-input" class="tab-panel active">
+    <div class="law-strip no-print">
+      <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div class="law-strip-text">
+        <strong>대안 비교용 계산 도구</strong> — 생애주기비용 정의는 설계VE 지침 제2조제16호를 따르고, 할인율 · 단가 · 주기는 쓰는 사람이 넣는 값입니다. <strong>할인율 기본값은 두지 않았습니다</strong>(법령에 정한 값 없음 — 출처를 적으십시오). 별표 1 주기는 공동주택 장기수선 기준(다른 용도는 참고값)입니다.
+      </div>
+    </div>
+
+    <div class="total-banner">
+      <div>
+        <div class="total-banner-label">LCC 절감 (원안 → 개선안 합계, 현재가치)</div>
+        <div class="total-banner-desc" id="banner-desc">분석 조건과 대안을 넣으세요</div>
+      </div>
+      <div class="total-banner-right">
+        <div class="total-banner-amount" id="banner-total">—</div>
+        <div class="total-banner-sub" id="banner-sub">—</div>
+      </div>
+    </div>
+
+    <div class="two-col lcc-top">
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
+            <span class="card-title">① 분석 조건</span>
+            <span class="card-badge" id="condBadge">—</span>
+          </div>
+          <div class="grid-2 mb8">
+            <div><div class="field-label">분석기간 N (년)</div><input class="fire-input" type="number" id="cN" min="1" max="100" step="1" inputmode="numeric" oninput="onCond()"/></div>
+            <div><div class="field-label">할인율 r (실질, %) <span class="lcc-req">필수</span></div><input class="fire-input" type="number" id="cR" min="0" max="20" step="0.01" inputmode="decimal" placeholder="예) 출처 확인 후 입력" oninput="onCond()"/></div>
+          </div>
+          <div class="mb8"><div class="field-label">할인율 출처</div><input class="fire-input" type="text" id="cRsrc" placeholder="예) 발주처 지침 · 사업 기준 문서명" oninput="onCond()"/>
+            <button class="st-btn ghost" style="margin-top:6px;" onclick="presetRate()">예타 사회적 할인율 4.5% 넣기 (참고 기준)</button></div>
+          <div class="mb8"><div class="field-label">총공사비 T (원) — 가치점수 사업 전체 기준</div><input class="fire-input" type="number" inputmode="decimal" step="any" id="cT" placeholder="비우면 항목 기준으로 계산" oninput="onCond()"/></div>
+          <div class="grid-2 mb8">
+            <div><div class="field-label">가격 기준연도</div><input class="fire-input" type="text" id="cBase" placeholder="예) 2026" oninput="onCond()"/></div>
+            <div><div class="field-label">비용 관점</div><select class="fire-select" id="cMode" onchange="onCond()"><option value="lcc">생애주기비용(LCC)</option><option value="cap">건설사업비용(초기비만)</option></select></div>
+          </div>
+          <label class="vat-toggle" style="margin:0;"><input type="checkbox" id="cRes" checked onchange="onCond()"/><span>잔존가치 반영 (정액, 마지막 전면 교체 기준)</span></label>
+          <div class="sif-hint" id="condWarn"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <span class="card-title">사업 정보 (출력용)</span>
+            <span class="st-save" id="saveStat" style="margin-left:auto;"></span>
+          </div>
+          <div class="field-label">사업명</div>
+          <input class="fire-input" type="text" id="projectName" value="" placeholder="사업명(공사명) — 비워도 됨" oninput="saveState()" style="margin-bottom:11px;"/>
+          <div class="grid-2" style="margin-bottom:11px;">
+            <div><div class="field-label">위치</div><input class="fire-input" type="text" id="siteLoc" value="" placeholder="예) 전북 익산시 …" oninput="saveState()"/></div>
+            <div><div class="field-label">발주처</div><input class="fire-input" type="text" id="client" value="" placeholder="발주처" oninput="saveState()"/></div>
+          </div>
+          <div style="display:grid;grid-template-columns:7fr 3fr;gap:11px;">
+            <div><div class="field-label">작성자 · 제안자</div><input class="fire-input" type="text" id="author" value="(주)대성건축사사무소 김만민" placeholder="작성자" oninput="saveState()"/></div>
+            <div>
+              <div class="field-label" style="display:flex;align-items:center;gap:4px;">작성일 <span style="font-size:11px;background:#f6ecd6;color:#785a28;padding:1px 5px;border-radius:3px;font-weight:700;">자동</span></div>
+              <input class="date-input" type="date" id="reportDate" oninput="saveState()" onchange="saveState()"/>
+            </div>
+          </div>
+          <div class="sif-hint">입력값은 이 기기 브라우저에만 저장됩니다(MANMIN_LCC56_V1).</div>
+        </div>
+      </div>
+
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><polyline points="4 17 9 12 13 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></div>
+            <span class="card-title">② 성능 평가 항목 · 가중치</span>
+            <span class="card-badge" id="critBadge">—</span>
+          </div>
+          <label class="vat-toggle" style="margin:0 0 8px;"><input type="checkbox" id="cBase5" checked onchange="onBase5()"/><span>원안 전 항목 5점 고정 (P1 = 50 · 사내 VE 기준)</span></label>
+          <div id="critBox"></div>
+          <div class="fm-tools" style="margin-top:8px;">
+            <button class="st-btn ghost" onclick="addCrit()">＋ 평가 항목</button>
+            <button class="st-btn ghost" onclick="loadQM()">사내 품질모델 24항목</button>
+            <span class="sif-hint" style="margin:0;">점수는 대안마다 0 ~ 10 · 가중치 합이 100 이 아니어도 비율로 셉니다</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <span class="card-title">항목 관리</span>
+          </div>
+          <div class="fm-tools">
+            <button class="st-btn" onclick="addItem()">＋ 비교 항목 추가</button>
+            <button class="st-btn ghost" onclick="loadExample()">예제 불러오기</button>
+            <button class="st-btn ghost" onclick="resetAll()">모두 비우기</button>
+          </div>
+          <div class="sif-hint">예제는 시험값입니다(근거 값 아님). 항목은 최대 10개, 항목마다 대안 2 ~ 4개.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="itemsBox"></div>
+  </div>
+
+  
+  <div id="tab-result" class="tab-panel">
+    <div class="a4-export-bar no-print">
+      <span class="bar-lbl">📄 출력 :</span>
+      <span class="fm-scope">종류 <select id="outKind" onchange="renderResult();saveState()"><option value="rep">LCC 분석서</option><option value="ve">VE 제안서 (별지 제7호 형식)</option></select></span>
+      <button class="mm-btn mm-btn-print" onclick="doPrint()">🖨️ 인쇄 / PDF 저장</button>
+      <button class="mm-btn mm-btn-jpg" id="btn-jpg" onclick="exportA4Jpg()">🖼️ JPG 저장</button>
+      <button class="mm-btn" style="background:#475569;color:#fff;" onclick="downloadCSV()">🧾 LCC CSV</button>
+      <span style="font-size:11px;color:#64748b;margin-left:4px;">※ 인쇄 대화상자에서 "PDF로 저장" 선택</span>
+    </div>
+    <div class="a4-wrap" id="a4Wrap">
+      <div class="a4-scale-wrap" id="a4ScaleWrap">
+        <div class="a4-page sif-a4" id="a4Page">
+          <div class="a4-top-bar"></div>
+          <div class="a4-title"><h2 id="r-title">생 애 주 기 비 용 분 석 서</h2></div>
+          <table class="a4-tbl a4-info-tbl">
+            <tbody>
+              <tr><td class="a4-th" style="width:100px;">사 업 명</td><td class="a4-td" colspan="3" id="r-projectName">-</td></tr>
+              <tr><td class="a4-th">위 치</td><td class="a4-td" id="r-siteLoc">-</td><td class="a4-th" style="width:100px;">작 성 일</td><td class="a4-td-c" id="r-date">-</td></tr>
+              <tr><td class="a4-th">발 주 처</td><td class="a4-td" id="r-client">-</td><td class="a4-th">비용 관점</td><td class="a4-td-c" id="r-mode">-</td></tr>
+              <tr><td class="a4-th">분석 조건</td><td class="a4-td" colspan="3" id="r-cond">-</td></tr>
+            </tbody>
+          </table>
+
+          <div id="r-body"></div>
+
+          <div class="fm-tailkeep">
+          <div class="a4-sub">▣ 계산 방법 및 적용 기준</div>
+          <div class="a4-law" id="r-law">
+            · 생애주기비용: 「설계공모, 기본설계 등의 시행 및 설계의 경제성 등 검토에 관한 지침」(국토교통부고시 제2021-981호, 시행 2021-07-23) 제2조제16호 — 시설물의 내구연한 동안 투입되는 총비용(기획 · 조사 · 설계 · 조달 · 시공 · 운영 · 유지관리 · 철거 등의 비용 및 잔존가치) · 제54조제3항제2호 · 별지 제7호 서식<br/>
+            · 설계의 경제성등 검토: 「건설기술 진흥법 시행령」 제75조(MST 286847 · 시행 2026-06-09)<br/>
+            · 수선주기 · 수선율 프리셋: 「공동주택관리법 시행규칙」 별표 1 장기수선계획의 수립기준(MST 288369 · 시행 2026-07-30) — 공동주택 외 용도는 참고값<br/>
+            · 계산: LCC = 초기비 + Σ수선비÷(1+r)^t + 연간비×[(1+r)^N−1]÷[r(1+r)^N] + 철거비÷(1+r)^N − 잔존가치÷(1+r)^N · 마지막 해(N) 수선은 잔존가치로 갈음 · 같은 해 전면 교체가 있으면 부분 수선 제외 · 불변가격 · 실질 할인율<br/>
+            · 가치: P = Σ(가중치×점수)÷Σ가중치×10 · V = P ÷ Crel — Crel = (T − ΔI + Ma) ÷ (T + Mo)(총공사비 T 사업 전체 기준, 별지 제7호 주 「점수는 전체 프로젝트 기준」) · T 미입력이면 Crel = 대안 LCC ÷ 원안 LCC · 증액은 △ · 가치향상도 = (V₂−V₁)÷V₁×100% · 절감율 = (L₁−L₂)÷L₁×100%
+          </div>
+          </div>
+
+          <div class="a4-sign">
+            <p class="a4-sign-submit" id="r-submit">위와 같이 생애주기비용을 분석하였습니다.</p>
+            <p class="a4-sign-date" id="r-date2">-</p>
+            <div class="a4-sign-supervisor">
+              <span class="name">작 성 자 :</span>
+              <span class="hint" id="r-sign-name">(주)대성건축사사무소 김만민</span>
+            </div>
+          </div>
+          <div class="a4-footer">
+            <div class="a4-bot-bar"></div>
+            <div class="a4-footer-ver">LCC · VE 대안 비교 [MANMIN-Ver6.1] · 설계VE 지침 제2조제16호 · 별지 제7호 형식 · 할인율 · 단가 · 주기는 입력값(민감도 표 참조)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="tab-reference" class="tab-panel">
+    <div class="ref-two-col mb16">
+      <div class="ref-block">
+        <div class="ref-block-header"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>근거 (lawmcp 2026-12-09 조회)</div>
+        <div class="ref-block-body">
+          <div style="margin-bottom:10px;"><div class="sif-rt">설계VE · 생애주기비용 정의</div><div class="sif-rd">「설계공모, 기본설계 등의 시행 및 설계의 경제성 등 검토에 관한 지침」 국토교통부고시 제2021-981호(시행 2021-07-23, 행정규칙일련번호 2100000203171). 제2조제14호 설계VE = 최소의 생애주기비용으로 기능 · 성능 · 품질 향상 / 제16호 생애주기비용 = 내구연한 동안 투입되는 총비용(잔존가치 포함) / 제54조제3항제2호 대안 · 제안서는 생애주기비용 관점(불가하면 건설사업비용 관점) / 별지 제7호 「생애주기비용절감 · 가치향상 제안서」.</div></div>
+          <div style="border-top:1px solid #eef1f6;padding-top:10px;margin-bottom:10px;"><div class="sif-rt">설계의 경제성등 검토</div><div class="sif-rd">「건설기술 진흥법 시행령」 제75조(MST 286847 · 시행 2026-06-09) — 총공사비 100억원 이상 기본설계 · 실시설계 등은 발주청이 대안별 경제성 · 현장 적용 타당성을 검토, 세부는 국토교통부장관 고시(제5항).</div></div>
+          <div style="border-top:1px solid #eef1f6;padding-top:10px;margin-bottom:10px;"><div class="sif-rt">수선주기 · 수선율</div><div class="sif-rd">「공동주택관리법 시행규칙」 별표 1 장기수선계획의 수립기준(제7조제1항 및 제9조 관련, MST 288369 · 개정 · 시행 2026-07-30). 공동주택 공용부분 기준 — 다른 용도에는 참고값.</div></div>
+          <div style="border-top:1px solid #eef1f6;padding-top:10px;"><div class="sif-rt">할인율</div><div class="sif-rd">법령 · 설계VE 지침에 정한 값 없음 — 쓰는 사람이 출처와 함께 넣습니다. 참고: 「예비타당성조사 수행 총괄지침」(기획예산처훈령, 시행 2026-05-29) 제50조제1항 사회적 할인율 4.5%(다만 분석기간 30년 이상 철도 · 수자원 사업은 운영 30년까지 4.5%, 이후 3.5%) — 예비타당성조사용 기준이며 설계VE 할인율을 정한 조문은 아님. 입력 탭의 「예타 사회적 할인율 4.5% 넣기」 단추가 이 값을 참고로 넣습니다. 건설사업비용 관점에서는 할인율을 쓰지 않습니다.</div></div>
+        </div>
+      </div>
+      <div class="ref-block">
+        <div class="ref-block-header"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>도구 정보</div>
+        <div class="ref-block-body">
+          <div class="ref-item"><span class="ref-item-label">가치점수 산식</span><span class="ref-item-value">V = P ÷ Crel(사업 전체 기준, T 없으면 항목 기준) — 사내 VE 기준 반영 2026-12-09</span></div>
+          <div class="ref-item"><span class="ref-item-label">별표 1 프리셋</span><span class="ref-item-value" id="refRepN">—</span></div>
+          <div class="ref-item"><span class="ref-item-label">인증키</span><span class="ref-item-value">필요 없음</span></div>
+          <div class="ref-item"><span class="ref-item-label">인터넷 연결</span><span class="ref-item-value">필요 없음 (계산 · 기준표 내장)</span></div>
+          <div class="ref-item"><span class="ref-item-label">입력값 저장</span><span class="ref-item-value">이 기기 브라우저만 (MANMIN_LCC56_V1)</span></div>
+          <div class="ref-item"><span class="ref-item-label">항목 · 대안</span><span class="ref-item-value">항목 최대 10 · 대안 2 ~ 4</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ref-block mb16">
+      <div class="ref-block-header"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>공동주택관리법 시행규칙 별표 1 — 장기수선계획의 수립기준 (원문 그대로)</div>
+      <div class="ref-block-body" style="overflow-x:auto;"><table class="sif-ref-tbl" id="refRep"></table></div>
+    </div>
+  </div>
+</main>
+<script>const SAVE_KEY="MANMIN_LCC56_V1",MAXITEM=10,MAXALT=4,MAXCRIT=24,MAXREP=12,RATE_PRESET={r:"4.5",src:"「예비타당성조사 수행 총괄지침」 제50조제1항 사회적 할인율 4.5%(다만 분석기간 30년 이상 철도 · 수자원 사업은 운영 30년까지 4.5%, 이후 3.5%) · 기획예산처훈령, 시행 2026-05-29 — 예비타당성조사용 기준을 참고로 적용"},QM24=[["A","경제성",10,[["공정관리 편의성",23],["공법 선정의 적정성",27],["자재 선정의 최적화",26],["단가 적용의 적정성",24]]],["B","시공성",12,[["장비/자재 선정의 적정성",28],["시공의 편의성",25],["공사기간의 단축성",24],["현장 적용성(공법 및 자재 등)",23]]],["C","유지관리성",10,[["운영관리의 효율성",26],["유지관리의 편의성",27],["보수 및 점검의 적정성",25],["시설관리의 용이성",22]]],["D","기능성",10,[["시설 접근 용이성",23],["사용자 동선의 효율성",26],["사용시설 이용편의성",25],["공간 배치의 효율성",26]]],["E","내구성",11,[["화재에 대한 내구성",27],["마감재 선정의 내구성",24],["시설장비의 내구성",26],["기초의 내구성",23]]],["F","안전성",11,[["시공 중의 안전성",23],["구조의 안전성",27],["사용자 및 관리자의 안전성",26],["재해의 안전성",24]]]],BYL1=[["1. 건물외부 · 가. 지붕","1) 방수","전면수리",15,100,""],["1. 건물외부 · 가. 지붕","2) 금속기와 잇기","부분수리",5,10,""],["1. 건물외부 · 가. 지붕","2) 금속기와 잇기","전면교체",20,100,""],["1. 건물외부 · 가. 지붕","3) 아스팔트 싱글 잇기","부분수리",5,10,""],["1. 건물외부 · 가. 지붕","3) 아스팔트 싱글 잇기","전면교체",20,100,""],["1. 건물외부 · 나. 외부","1) 돌 붙이기","부분수리",25,5,""],["1. 건물외부 · 나. 외부","2) 페인트칠","전면도장",8,100,""],["1. 건물외부 · 다. 외부 창·문","출입문(자동문)","전면교체",15,100,""],["2. 건물내부 · 가. 내부","페인트칠","전면도장",8,100,""],["2. 건물내부 · 나. 바닥","지하주차장 (바닥)","부분수리",5,10,""],["2. 건물내부 · 나. 바닥","지하주차장 (바닥)","전면교체",15,100,""],["3. 전기 · 가. 예비전원(자가발전) 설비","1) 발전기","부분수선",10,10,""],["3. 전기 · 가. 예비전원(자가발전) 설비","1) 발전기","전면교체",30,100,""],["3. 전기 · 가. 예비전원(자가발전) 설비","2) 배전반","부분교체",10,10,""],["3. 전기 · 가. 예비전원(자가발전) 설비","2) 배전반","전면교체",20,100,""],["3. 전기 · 나. 변전설비","1) 변압기","전면교체",25,100,"고효율에너지기자재 적용"],["3. 전기 · 나. 변전설비","2) 수전반","전면교체",20,100,""],["3. 전기 · 나. 변전설비","3) 배전반","전면교체",20,100,""],["3. 소화 · 다. 자동화재감지설비","1) 감지기","전면교체",20,100,""],["3. 소화 · 다. 자동화재감지설비","2) 수신반","전면교체",20,100,""],["3. 소화 · 라. 소화설비","1) 소화펌프","전면교체",20,100,""],["3. 소화 · 라. 소화설비","2) 스프링클러 헤드","전면교체",25,100,""],["3. 소화 · 라. 소화설비","3) 소화수관(강관)","전면교체",25,100,""],["3. 승강기 · 마. 승강기 및 인양기","1) 기계장치","전면교체",15,100,""],["3. 승강기 · 마. 승강기 및 인양기","2) 와이어로프(쇠밧줄), 시브(도르래)","전면교체",5,100,""],["3. 승강기 · 마. 승강기 및 인양기","3) 제어반","전면교체",15,100,""],["3. 승강기 · 마. 승강기 및 인양기","4) 조속기(과속조절기)","전면교체",15,100,""],["3. 승강기 · 마. 승강기 및 인양기","5) 문 개폐(여닫는)장치","전면교체",15,100,""],["3. 바. 기계식주차장(「주차장법 시행규칙」 제16조의2제1항제2호다목에 따른 오토발렛 주차장치가 포함된 기계식주차장으로 한정한다)","1) 기계장치","전면교체",15,100,""],["3. 바. 기계식주차장(「주차장법 시행규칙」 제16조의2제1항제2호다목에 따른 오토발렛 주차장치가 포함된 기계식주차장으로 한정한다)","2) 와이어로프(쇠밧줄), 시브(도르래)","전면교체",5,100,""],["3. 바. 기계식주차장(「주차장법 시행규칙」 제16조의2제1항제2호다목에 따른 오토발렛 주차장치가 포함된 기계식주차장으로 한정한다)","3) 체인, 스프로킷","전면교체",5,100,""],["3. 바. 기계식주차장(「주차장법 시행규칙」 제16조의2제1항제2호다목에 따른 오토발렛 주차장치가 포함된 기계식주차장으로 한정한다)","4) 제어반","전면교체",10,100,""],["3. 사. 피뢰설비 및 옥외전등","1) 피뢰설비","부분수선",10,30,""],["3. 사. 피뢰설비 및 옥외전등","2) 보안등","전면교체",25,100,"고휘도방전램프[휘도(광원의 단위 면적당 밝기의 정도)가 높은 방전램프] 또는 엘이디(LED) 보안등 적용"],["3. 아. 통신 및 방송설비","1) 앰프(확성기) 및 스피커","전면교체",15,100,""],["3. 아. 통신 및 방송설비","2) 방송수신 공동설비","전면교체",15,100,""],["3. 자. 보일러실 및 기계실","동력반","전면교체",20,100,""],["3. 차. 보안·방범시설","1) 감시반(모니터형)","전면교체",5,100,""],["3. 차. 보안·방범시설","2) 녹화장치","전면교체",5,100,""],["3. 차. 보안·방범시설","3) 영상정보처리기기 및 침입탐지시설","전면교체",5,100,""],["3. 카. 지능형 홈네트워크 설비","1) 홈네트워크기기","전면교체",10,100,""],["3. 카. 지능형 홈네트워크 설비","2) 단지공용시스템 장비","전면교체",20,100,""],["4. 가. 급수설비","1) 급수펌프","전면교체",10,100,"고효율에너지기자재 적용(전동기 포함)"],["4. 가. 급수설비","2) 저수조[스테인레스(STS), 합성수지]","전면교체",25,100,""],["4. 가. 급수설비","3) 급수관(강관)","전면교체",15,100,""],["4. 나. 가스설비","1) 배관","부분수선",10,10,""],["4. 나. 가스설비","2) 밸브","부분수선",10,30,""],["4. 다. 배수설비","1) 펌프","전면교체",10,100,""],["4. 다. 배수설비","2) 오배수관(주철)","부분수선",10,10,""],["4. 다. 배수설비","3) 오배수관[폴리염화비닐(PVC)]","부분수선",10,10,""],["4. 라. 환기설비","환기팬","부분수선",10,10,"사무소, 주민공동시설 또는 화장실 등에 설치되는 소형 환풍기는 제외"],["5. 가. 난방설비","1) 보일러","전면교체",15,100,"고효율에너지기자재 적용 (전동기 포함)"],["5. 가. 난방설비","2) 급수탱크","전면교체",15,100,"고효율에너지기자재 적용 (전동기 포함)"],["5. 가. 난방설비","3) 순환펌프","전면교체",10,100,""],["5. 가. 난방설비","4) 난방관(강관)","전면교체",15,100,""],["5. 가. 난방설비","5) 자동제어 기기","전체교체",20,100,""],["5. 가. 난방설비","6) 열교환기","전면교체",15,100,""],["5. 나. 급탕설비","1) 순환펌프","전면교체",10,100,"고효율에너지기자재 적용 (전동기 포함)"],["5. 나. 급탕설비","2) 급탕탱크","전면교체",15,100,""],["5. 나. 급탕설비","3) 급탕관(강관)","전면교체",10,100,""],["6. 옥외 부대시설 및 옥외 복리시설","1) 아스팔트포장","부분수리",5,10,""],["6. 옥외 부대시설 및 옥외 복리시설","1) 아스팔트포장","전면수리",15,100,""],["6. 옥외 부대시설 및 옥외 복리시설","2) 울타리","전면교체",20,100,""],["6. 옥외 부대시설 및 옥외 복리시설","3) 어린이놀이시설","부분수리",5,10,""],["6. 옥외 부대시설 및 옥외 복리시설","3) 어린이놀이시설","전면교체",15,100,""],["6. 옥외 부대시설 및 옥외 복리시설","4) 보도블록","부분수리",5,10,""],["6. 옥외 부대시설 및 옥외 복리시설","4) 보도블록","전면교체",15,100,""],["6. 옥외 부대시설 및 옥외 복리시설","5) 정화조","부분수리",5,15,""],["6. 옥외 부대시설 및 옥외 복리시설","6) 배수로 및 맨홀","부분수리",10,10,""],["6. 옥외 부대시설 및 옥외 복리시설","7) 현관입구ㆍ지하주차장 진입로 지붕","전면교체",15,100,""],["6. 옥외 부대시설 및 옥외 복리시설","8) 자전거보관소","전면교체",15,100,""],["6. 옥외 부대시설 및 옥외 복리시설","9) 주차차단기","전면교체",10,100,""],["6. 옥외 부대시설 및 옥외 복리시설","10) 조경시설물","부분수선",10,10,""],["6. 옥외 부대시설 및 옥외 복리시설","11) 안내표지판","부분수선",10,30,""],["6. 옥외 부대시설 및 옥외 복리시설","12) 전기자동차의 고정형 충전기","부분수선",5,10,"공동주택에서 직접 설치하여 운영ㆍ관리하는 경우만 해당"],["6. 옥외 부대시설 및 옥외 복리시설","12) 전기자동차의 고정형 충전기","전면교체",10,100,"공동주택에서 직접 설치하여 운영ㆍ관리하는 경우만 해당"],["7. 피난시설","1) 방화문","전면교체",15,100,"공용부분에 설치되는 경우만 해당"],["7. 피난시설","2) 옥상 비상문 자동개폐장치","부분수선",5,30,""],["7. 피난시설","2) 옥상 비상문 자동개폐장치","전면교체",15,100,""]],DEF_CRIT=[{n:"기능성",w:30},{n:"내구성",w:25},{n:"유지관리성",w:20},{n:"시공성",w:15},{n:"미관",w:10}];function getTodayISO(){const t=new Date;return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}function formatDateKR(t){if(!t)return"";const[e,s,c]=t.split("-");return`${e}. ${s}. ${c}`}function valOf(t){const e=document.getElementById(t);return e?e.value.trim():""}function chk(t){const e=document.getElementById(t);return!(!e||!e.checked)}function esc(t){return String(null==t?"":t).replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[t]))}function set(t,e){const s=document.getElementById(t);s&&(s.innerHTML=e)}function txt(t,e){const s=document.getElementById(t);s&&(s.textContent=e)}function lsGet(t){try{return localStorage.getItem(t)||""}catch(t){return""}}function lsSet(t,e){try{return e?localStorage.setItem(t,e):localStorage.removeItem(t),!0}catch(t){return!1}}function num(t){if(""===t||null==t)return NaN;const e=Number(String(t).replace(/,/g,""));return isFinite(e)?e:NaN}function won(t){return isFinite(t)?Math.round(t).toLocaleString("ko-KR"):"—"}function pct(t,e){return isFinite(t)?t.toFixed(null==e?1:e)+"%":"—"}function f1(t){return isFinite(t)?(Math.round(10*t)/10).toLocaleString("ko-KR",{minimumFractionDigits:1,maximumFractionDigits:1}):"—"}function sav(t){return isFinite(t)?t>=0?won(t):'<span class="lcc-dn">△ '+won(-t)+"</span>":"—"}function savT(t){return isFinite(t)?t>=0?won(t):"△ "+won(-t):"—"}function spct(t){return isFinite(t)?t>=0?pct(t):'<span class="lcc-dn">△ '+pct(-t)+"</span>":"—"}function ALPH(t){return"대안 "+String.fromCharCode(65+t)}function newAlt(t){return{name:0===t?"원안":ALPH(t),desc:"",uc:"",ovh:"",extra:"",am:"",ae:"",dem:"",reps:[],sc:[]}}function newItem(){return{name:"",qty:"",unit:"㎡",alts:[newAlt(0),newAlt(1)],pick:-1,adv:"",dis:"",cau:"",eff:""}}const ST={items:[],crit:DEF_CRIT.map(t=>Object.assign({},t))};function cond(){const t=num(valOf("cN")),e=num(valOf("cR")),s=valOf("cMode")||"lcc",c="cap"===s&&""===valOf("cR");return{ok:Number.isInteger(t)&&t>=1&&t<=100&&(c||isFinite(e)&&e>=0&&e<=20),N:t,r:c?0:e/100,rp:c?NaN:e,mode:s,res:chk("cRes"),src:valOf("cRsrc"),base:valOf("cBase"),T:num(valOf("cT"))>0?num(valOf("cT")):0}}function pvf(t,e){return 1/Math.pow(1+t,e)}function upv(t,e){return 0===t?e:(Math.pow(1+t,e)-1)/(t*Math.pow(1+t,e))}function crf(t,e){return 0===t?1/e:t*Math.pow(1+t,e)/(Math.pow(1+t,e)-1)}function calcAlt(t,e,s,c){const n=null!=(c=c||{}).r?c.r:s.r,a=s.N,l=c.cs||1,i=num(t.uc),r=num(e),o=i*(1+(num(t.ovh)>0?num(t.ovh):0)/100),d=(isFinite(r)&&isFinite(o)?r*o:0)+(num(t.extra)||0),u=(t.reps||[]).filter(t=>num(t.cyc)>0).map(t=>({lbl:t.lbl,c:Math.max(1,Math.round(num(t.cyc)*l)),rate:num(t.rate),uc:""===t.uc||null==t.uc?o:num(t.uc)})).filter(t=>isFinite(t.c)&&t.c>0&&isFinite(t.rate)&&t.rate>0&&isFinite(t.uc)),m=new Set;u.filter(t=>t.rate>=100).forEach(t=>{for(let e=t.c;e<a;e+=t.c)m.add(e)});const p=new Array(a+1).fill(0);p[0]=d;const f=[];let h=0;u.forEach(t=>{for(let e=t.c;e<a;e+=t.c){if(t.rate<100&&m.has(e))continue;const s=(isFinite(r)?r:0)*t.uc*Math.min(t.rate,100)/100,c=s*pvf(n,e);h+=c,p[e]+=c,f.push({t:e,lbl:t.lbl,cost:s,pv:c})}}),f.sort((t,e)=>t.t-e.t);const v=(num(t.am)||0)+(num(t.ae)||0),$=v*upv(n,a);for(let t=1;t<=a;t++)p[t]+=v*pvf(n,t);const b=num(t.dem)||0,g=b*pvf(n,a);p[a]+=g;let y=0,S=0,w=0,T=0,x=0;const E=u.filter(t=>t.rate>=100);if(s.res&&E.length){const t=E.reduce((t,e)=>e.c<t.c?e:t);w=t.c,T=Math.floor((a-1)/w)*w,x=Math.max(0,1-(a-T)/w);const e=(isFinite(r)?r:0)*(T>0?t.uc:o);S=(isFinite(e)?e:0)*x,y=S*pvf(n,a),p[a]-=y}const k="cap"===s.mode?0:h+$+g-y,L="cap"===s.mode?d:d+k,C=[];let R=0;return p.forEach((t,e)=>{R+="cap"===s.mode&&e>0?0:t,C.push(R)}),{init:d,rep:h,ann:$,A:v,dem:g,D:b,res:y,resRaw:S,L:w,tLast:T,frac:x,om:k,lcc:L,euac:"cap"===s.mode?NaN:L*crf(n,a),ev:f,cum:C}}function perfP(t,e){if(e&&chk("cBase5"))return ST.crit.some(t=>num(t.w)>0)?50:NaN;let s=0,c=0,n=0;return ST.crit.forEach((e,a)=>{const l=num(e.w),i=num((t.sc||[])[a]);isFinite(l)&&l>0&&(s+=l,isFinite(i)&&(c+=l*Math.min(10,Math.max(0,i)),n++))}),s>0&&n===ST.crit.filter(t=>num(t.w)>0).length?c/s*10:NaN}function calcItem(t,e){const s=t.alts.map(s=>calcAlt(s,t.qty,e)),c=s[0].lcc,n=e.T,a=s[0];s.forEach((e,s)=>{e.P=perfP(t.alts[s],0===s),e.idx=n>0?(n-(a.init-e.init)+e.om)/(n+a.om):c>0?e.lcc/c:NaN,e.V=isFinite(e.P)&&e.idx>0?e.P/e.idx:NaN,e.save=c-e.lcc,e.rate=c>0?(c-e.lcc)/c*100:NaN});s.map((t,e)=>e).sort((t,e)=>s[t].lcc-s[e].lcc).forEach((t,e)=>s[t].rank=e+1);let l=t.pick;if(!(l>=1&&l<s.length)){l=-1;for(let t=1;t<s.length;t++)(l<0||s[t].lcc<s[l].lcc)&&(l=t)}const i=s[0],r=s[l]||null,o=r&&isFinite(i.V)&&isFinite(r.V)&&i.V>0?(r.V-i.V)/i.V*100:NaN;let d=null;if(r){const t=i.cum,e=r.cum,s=t.length-1;if(e[0]>t[0]&&e[s]<=t[s]){d=s;for(let c=s-1;c>=1&&e[c]<=t[c];c--)d=c}}return{R:s,pick:l,vUp:o,cross:d,basis:n>0?"T":"item"}}function itemReady(t){return isFinite(num(t.qty))&&num(t.qty)>0&&t.alts.length>=2&&t.alts.every(t=>isFinite(num(t.uc)))}function calcAll(){const t=cond();return t.ok?{C:t,list:ST.items.map(e=>itemReady(e)?calcItem(e,t):null)}:{C:t,list:[]}}function sens(t,e,s){const c=[-2,-1,0,1,2].map(t=>e.rp+t).filter(t=>t>=0),n=c=>[0,s].map(s=>calcAlt(t.alts[s],t.qty,e,c).lcc);return{rs:c.map(t=>({lbl:"r = "+Math.round(100*t)/100+"%",v:n({r:t/100})})),cs:[.8,1.2].map(t=>({lbl:"주기 ×"+t,v:n({cs:t})}))}}function warnList(){const t=cond(),e=[];return valOf("cN")&&Number.isInteger(num(valOf("cN")))&&num(valOf("cN"))>=1&&num(valOf("cN"))<=100||e.push("분석기간 N 은 1 ~ 100 사이 정수로 넣으십시오."),valOf("cR")||"cap"===valOf("cMode")?!valOf("cR")||t.rp>=0&&t.rp<=20||e.push("할인율은 0 ~ 20% 범위로 넣으십시오."):e.push("할인율 r 을 넣으십시오(기본값 없음 — 출처와 함께)."),valOf("cR")&&!valOf("cRsrc")&&e.push("할인율 출처가 비어 있습니다(출력물에 「출처 미기재」로 나옵니다)."),ST.items.forEach((t,s)=>{const c=t.name||"항목 "+(s+1);num(t.qty)>0||e.push(c+": 수량을 0 보다 크게 넣으십시오."),t.alts.forEach((t,s)=>{isFinite(num(t.uc))?num(t.uc)<0&&e.push(c+" · "+(t.name||ALPH(s))+": 초기 단가가 음수입니다."):e.push(c+" · "+(t.name||ALPH(s))+": 초기 단가가 비어 있습니다."),num(t.ovh)<0&&e.push(c+" · "+(t.name||ALPH(s))+": 제경비율이 음수입니다(0 으로 셈)."),["extra","am","ae","dem"].forEach(n=>{num(t[n])<0&&e.push(c+" · "+(t.name||ALPH(s))+": 음수 비용이 있습니다.")}),(t.reps||[]).forEach(n=>{num(n.cyc)>0&&num(n.rate)>0?num(n.rate)>100&&e.push(c+" · "+(t.name||ALPH(s))+" · 수선 「"+(n.lbl||"")+"」: 수선율은 100% 까지로 셉니다."):e.push(c+" · "+(t.name||ALPH(s))+" · 수선 「"+(n.lbl||"이름 없음")+"」: 주기 · 수선율을 0 보다 크게(빈 줄은 계산에서 빠짐).")})})}),e}function fld(t,e,s,c,n){return`<input class="fire-input ${n||""}" ${"num"===c?'type="number" inputmode="decimal" step="any"':'type="text"'} data-p="${t}" value="${esc(e)}" placeholder="${esc(s||"")}" oninput="onFld(this)"/>`}function presetSel(t,e){let s=`<select class="fire-select lcc-pre" onchange="addPreset(${t},${e},this)"><option value="">별표 1에서 추가…</option>`,c="";return BYL1.forEach((t,e)=>{t[0]!==c&&(c&&(s+="</optgroup>"),c=t[0],s+=`<optgroup label="${esc(c)}">`),s+=`<option value="${e}">${esc(t[1]+" · "+t[2]+" "+t[3]+"년 "+t[4]+"%")}</option>`}),s+"</optgroup></select>"}function renderCrit(){set("critBox",ST.crit.map((t,e)=>`<div class="lcc-crit"><input class="fire-input" type="text" data-c="${e}" data-k="n" value="${esc(t.n)}" placeholder="평가 항목" oninput="onCrit(this)"/><input class="fire-input lcc-w" type="number" inputmode="decimal" step="any" data-c="${e}" data-k="w" value="${esc(t.w)}" placeholder="가중치" oninput="onCrit(this)"/><button class="st-btn ghost lcc-x" onclick="delCrit(${e})" aria-label="평가 항목 삭제">✕</button></div>`).join(""));const t=ST.crit.reduce((t,e)=>t+(num(e.w)>0?num(e.w):0),0);txt("critBadge",ST.crit.length+"개 · 가중치 합 "+Math.round(10*t)/10)}function renderItems(){if(!ST.items.length)return set("itemsBox",'<div class="card"><div class="fm-empty">「＋ 비교 항목 추가」 또는 「예제 불러오기」로 시작하세요.</div></div>'),void updateResults();set("itemsBox",ST.items.map((t,e)=>`<div class="card lcc-item" id="item${e}">\n    <div class="card-header"><div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>\n      <span class="card-title">항목 ${e+1}</span><span class="card-badge" id="ib${e}">—</span>\n      <button class="st-btn ghost lcc-del" style="margin-left:auto;" onclick="delItem(${e})">항목 삭제</button></div>\n    <div class="lcc-ihead">${'<div><div class="field-label">항목 이름</div>'+fld(`i.${e}.name`,t.name,"예) 지붕 방수")+"</div>"}\n      <div><div class="field-label">수량</div>${fld(`i.${e}.qty`,t.qty,"예) 1,200","num")}</div>\n      <div><div class="field-label">단위</div>${fld(`i.${e}.unit`,t.unit,"㎡")}</div></div>\n    <div class="lcc-alts">${t.alts.map((s,c)=>`<div class="lcc-alt${0===c?" base":""}">\n      <div class="lcc-alt-h"><span class="lcc-tag">${0===c?"원안":ALPH(c)}</span>${fld(`a.${e}.${c}.name`,s.name,0===c?"원안 이름":"대안 이름")}${c>=2?`<button class="st-btn ghost lcc-x" onclick="delAlt(${e},${c})" aria-label="대안 삭제">✕</button>`:""}</div>\n      ${fld(`a.${e}.${c}.desc`,s.desc,"설명(재료 · 공법 · 규격)","","mb6")}\n      <div class="lcc-g2"><div><div class="field-label">초기 단가 · 직접비 (원/${esc(t.unit||"단위")})</div>${fld(`a.${e}.${c}.uc`,s.uc,"","num")}</div>\n        <div><div class="field-label">제경비율 (%)</div>${fld(`a.${e}.${c}.ovh`,s.ovh,"예) 45 — 비우면 0","num")}</div>\n        <div><div class="field-label">기타 초기비 (원)</div>${fld(`a.${e}.${c}.extra`,s.extra,"설계 · 조달 등","num")}</div>\n        <div><div class="field-label">연간 유지관리비 (원/년)</div>${fld(`a.${e}.${c}.am`,s.am,"","num")}</div>\n        <div><div class="field-label">연간 에너지비 (원/년)</div>${fld(`a.${e}.${c}.ae`,s.ae,"","num")}</div>\n        <div><div class="field-label">철거비 (원, 분석 끝)</div>${fld(`a.${e}.${c}.dem`,s.dem,"","num")}</div></div>\n      <div class="lcc-reps"><div class="field-label">수선 · 교체 계획 <span class="lcc-mut">(단가 빈칸 = 제경비 포함 초기 단가 · 직접 넣은 단가는 그대로)</span></div>\n        ${(s.reps||[]).length?'<div class="lcc-rep lcc-rep-h"><span>수선 이름</span><span>주기(년)</span><span>수선율(%)</span><span>단가(원)</span><span></span></div>':""}${(s.reps||[]).map((t,s)=>`<div class="lcc-rep">${fld(`r.${e}.${c}.${s}.lbl`,t.lbl,"수선 이름")}${fld(`r.${e}.${c}.${s}.cyc`,t.cyc,"주기(년)","num")}${fld(`r.${e}.${c}.${s}.rate`,t.rate,"수선율%","num")}${fld(`r.${e}.${c}.${s}.uc`,t.uc,"단가","num")}<button class="st-btn ghost lcc-x" onclick="delRep(${e},${c},${s})" aria-label="수선 줄 삭제">✕</button></div>${t.src?`<div class="lcc-src">출처: ${esc(t.src)}</div>`:""}`).join("")}\n        <div class="lcc-rep-tools"><button class="st-btn ghost" onclick="addRep(${e},${c})">＋ 수선 줄</button>${presetSel(e,c)}</div></div>\n      <div class="lcc-sc"><div class="field-label">성능 점수 (0 ~ 10)</div><div class="lcc-scg">${ST.crit.map((t,n)=>`<label><span>${esc(t.n||"항목"+(n+1))}</span>${0===c&&chk("cBase5")?'<input class="fire-input" type="text" value="5" disabled aria-label="원안 5점 고정"/>':fld(`s.${e}.${c}.${n}`,null==(s.sc||[])[n]?"":s.sc[n],"","num")}</label>`).join("")}</div></div>\n    </div>`).join("")}</div>\n    <div class="fm-tools">${t.alts.length<4?`<button class="st-btn ghost" onclick="addAlt(${e})">＋ 대안 추가</button>`:""}\n      <span class="field-label" style="margin:0 0 0 auto;">VE 제안서 개선안</span><select class="fire-select" style="width:auto;" data-p="i.${e}.pick" onchange="onFld(this)"><option value="-1">LCC 최소 대안 (자동)</option>${t.alts.slice(1).map((e,s)=>`<option value="${s+1}"${t.pick===s+1?" selected":""}>${esc(e.name||ALPH(s+1))}</option>`).join("")}</select></div>\n    <div class="st-wrap" id="ires${e}"></div>\n    <details class="lcc-ve"><summary>VE 제안서 글 (장점 · 단점 · 시공 시 주의할 점 · 효과)</summary>\n      <div class="lcc-g2">${[["adv","장점"],["dis","단점"],["cau","시공 시 주의할 점"],["eff","효과(기술성)"]].map(([s,c])=>`<div><div class="field-label">${c}</div><textarea class="fire-input lcc-ta" data-p="i.${e}.${s}" oninput="onFld(this)">${esc(t[s])}</textarea></div>`).join("")}</div></details>\n  </div>`).join("")),updateResults()}function resTable(t,e){if(!e)return'<div class="fm-empty">수량 · 각 대안 초기 단가 · 분석 조건(N · r)을 넣으면 결과가 나옵니다.</div>';const s=e.R,c=(t.unit,(t,c,n)=>`<tr${n?` class="${n}"`:""}><th>${t}</th>${s.map((t,s)=>`<td${s===e.pick?' class="pk"':""}>${c(t,s)}</td>`).join("")}</tr>`);return`<table class="st-table lcc-rt"><thead><tr><th>구분</th>${s.map((s,c)=>`<th${c===e.pick?' class="pk"':""}>${esc(t.alts[c].name||ALPH(c))}${0===c?" (원안)":c===e.pick?" ★":""}</th>`).join("")}</tr></thead><tbody>`+c("초기비 (건설사업비용)",t=>won(t.init))+c("수선 · 교체 (현재가치)",t=>won(t.rep))+c("연간비 (현재가치)",t=>won(t.ann))+c("철거비 (현재가치)",t=>won(t.dem))+c("잔존가치 (현재가치)",t=>t.res?"−"+won(t.res):"0")+c("유지관리비용 계 (현재가치)",t=>won(t.om))+c("<b>LCC (현재가치)</b>",t=>"<b>"+won(t.lcc)+"</b>","tot")+c("연등가 (원/년)",t=>won(t.euac))+c("원안 대비 절감",(t,e)=>0===e?"—":`<span class="${t.save>=0?"lcc-up":""}">${sav(t.save)} (${spct(t.rate)})</span>`)+c("LCC 순위",t=>t.rank+"위")+c("성능점수 P",t=>f1(t.P))+c("가치점수 V",t=>f1(t.V))+"</tbody></table>"+`<div class="lcc-note">${e.pick>0?`개선안 ${esc(t.alts[e.pick].name||ALPH(e.pick))}: 가치향상도 ${spct(e.vUp)} (가치점수 ${"T"===e.basis?"사업 전체 기준":"항목 기준 — 총공사비 T 를 넣으면 사업 전체 기준"})${null!=e.cross?` · 누적 현재가치가 ${e.cross}년째에 원안보다 낮아짐`:""}`:""}${e.R.some(t=>t.L)?" · 잔존가치는 가장 짧은 전면 교체 주기 기준":""}</div>`}function updateResults(){const t=calcAll(),e=t.C,s=warnList();set("condWarn",s.length?'<span class="lcc-warn">⚠ '+s.slice(0,6).map(esc).join("<br>⚠ ")+(s.length>6?"<br>… 외 "+(s.length-6)+"건":"")+"</span>":""),["cN","cR"].forEach(t=>{const s=document.getElementById(t);s&&s.classList.toggle("lcc-bad",!(e.ok||valOf(t)&&("cN"===t?Number.isInteger(num(valOf(t)))&&num(valOf(t))>=1&&num(valOf(t))<=100:e.rp>=0&&e.rp<=20)))}),txt("condBadge",e.ok?"N "+e.N+"년 · "+(isFinite(e.rp)?"r "+e.rp+"%":"할인율 미적용"):"입력 필요");let c=0,n=0,a=0;ST.items.forEach((e,s)=>{const l=t.list[s];set("ires"+s,resTable(e,l)),txt("ib"+s,l?"최소 LCC: "+(e.alts[l.R.findIndex(t=>1===t.rank)].name||""):"입력 필요"),l&&l.pick>0&&(c+=l.R[0].lcc,n+=l.R[l.pick].lcc,a++)}),window._s={FL:t.list.some(t=>t)?1:0},txt("sb-items",ST.items.length?ST.items.length+"개":"—"),txt("sb-n",e.ok?e.N+"년":"—"),txt("sb-r",e.ok&&isFinite(e.rp)?e.rp+"%":e.ok?"미적용":"—");const l=c-n,i=a?savT(l)+"원":"—";txt("sb-save",i),txt("banner-total",i),["sb-save","banner-total","banner-sub"].forEach(t=>{const e=document.getElementById(t);e&&e.classList.toggle("lcc-neg",a>0&&l<0)}),txt("banner-desc",a?`계산된 항목 ${a}개 · 원안 ${won(c)}원 → 개선안 ${won(n)}원`:"분석 조건과 대안을 넣으세요"),txt("banner-sub",a&&c>0?"절감율 "+(l>=0?"":"△ ")+pct(Math.abs(l)/c*100):"—")}function setPath(t,e){const s=t.split("."),c=+s[1];if("i"===s[0])"pick"===s[2]?ST.items[c].pick=+e:ST.items[c][s[2]]=e;else if("a"===s[0])ST.items[c].alts[+s[2]][s[3]]=e;else if("r"===s[0])ST.items[c].alts[+s[2]].reps[+s[3]][s[4]]=e;else if("s"===s[0]){const t=ST.items[c].alts[+s[2]];t.sc=t.sc||[],t.sc[+s[3]]=e}}function onFld(t){if(setPath(t.dataset.p,t.value),/^i\.\d+\.unit$/.test(t.dataset.p))return saveState(),renderItems();updateResults(),saveState()}function onCond(){updateResults(),saveState()}function onCrit(t){ST.crit[+t.dataset.c][t.dataset.k]=t.value,"n"===t.dataset.k?(renderCrit(),renderItems()):(renderCrit(),updateResults()),saveState();const e=document.querySelector(`[data-c="${t.dataset.c}"][data-k="${t.dataset.k}"]`);if(e&&e!==t){e.focus();const t=e.value.length;try{e.setSelectionRange(t,t)}catch(t){}}}function addCrit(){if(ST.crit.length>=24)return mmToast("평가 항목은 24개까지");ST.crit.push({n:"",w:""}),renderCrit(),renderItems(),saveState()}function delCrit(t){ST.crit.splice(t,1),ST.items.forEach(e=>e.alts.forEach(e=>{e.sc&&e.sc.splice(t,1)})),renderCrit(),renderItems(),saveState()}function addItem(){if(ST.items.length>=10)return mmToast("항목은 10개까지");ST.items.push(newItem()),renderItems(),saveState(),setTimeout(()=>{const t=document.getElementById("item"+(ST.items.length-1));t&&t.scrollIntoView({behavior:"smooth",block:"start"})},60)}function delItem(t){confirm("항목 "+(t+1)+"을(를) 지울까요?")&&(ST.items.splice(t,1),renderItems(),saveState())}function addAlt(t){const e=ST.items[t];e.alts.length>=4||(e.alts.push(newAlt(e.alts.length)),renderItems(),saveState())}function delAlt(t,e){const s=ST.items[t];s.alts.splice(e,1),s.pick>=s.alts.length||s.pick===e?s.pick=-1:s.pick>e&&s.pick--,renderItems(),saveState()}function addRep(t,e){const s=ST.items[t].alts[e];if(s.reps.length>=12)return mmToast("수선 줄은 12개까지");s.reps.push({lbl:"",cyc:"",rate:"100",uc:""}),renderItems(),saveState()}function delRep(t,e,s){ST.items[t].alts[e].reps.splice(s,1),renderItems(),saveState()}function addPreset(t,e,s){const c=BYL1[+s.value];if(!c)return;const n=ST.items[t].alts[e];if(n.reps.length>=12)return s.value="",mmToast("수선 줄은 12개까지");n.reps.push({lbl:c[1].replace(/^\d+\)\s*/,"")+" "+c[2],cyc:String(c[3]),rate:String(c[4]),uc:"",src:"공동주택관리법 시행규칙 별표 1 "+c[0]+" "+c[1]+" "+c[2]+" "+c[3]+"년 "+c[4]+"% (공동주택 외 용도는 참고값)"}),renderItems(),saveState(),mmToast("별표 1 「"+c[1]+" "+c[2]+"」 추가")}function presetRate(){document.getElementById("cR").value=RATE_PRESET.r,document.getElementById("cRsrc").value=RATE_PRESET.src,onCond(),mmToast("예타 사회적 할인율 4.5% 를 넣었습니다(참고 기준)")}function loadQM(){if(!confirm("평가 항목을 사내 품질모델 24항목으로 바꿀까요? (지금 입력한 성능 점수는 지워집니다)"))return;const t=QM24.reduce((t,e)=>t+e[2],0);ST.crit=[],QM24.forEach(e=>{const s=e[3].reduce((t,e)=>t+e[1],0);e[3].forEach((c,n)=>ST.crit.push({n:e[0]+(n+1)+" "+c[0],w:String(Math.round(e[2]/t*c[1]/s*100*1e3)/1e3)}))}),ST.items.forEach(t=>t.alts.forEach(t=>{t.sc=[]})),renderCrit(),renderItems(),saveState(),mmToast("사내 품질모델 24항목 · 종합가중치를 불러왔습니다")}function onBase5(){renderItems(),saveState()}function resetAll(){confirm("항목 · 대안을 모두 비울까요? (분석 조건 · 사업 정보는 그대로)")&&(ST.items=[],ST.crit=DEF_CRIT.map(t=>Object.assign({},t)),renderCrit(),renderItems(),saveState())}function loadExample(){if(ST.items.length&&!confirm("지금 항목을 예제로 바꿀까요?"))return;valOf("cN")||(document.getElementById("cN").value="30"),valOf("cT")||(document.getElementById("cT").value="5000000000"),valOf("cR")||(document.getElementById("cR").value="4",document.getElementById("cRsrc").value="예제 시험값 — 실제 분석은 출처 있는 값으로");const t=t=>{const e=BYL1[t];return{lbl:e[1].replace(/^\d+\)\s*/,"")+" "+e[2],cyc:String(e[3]),rate:String(e[4]),uc:"",src:"공동주택관리법 시행규칙 별표 1 "+e[0]+" "+e[1]+" "+e[2]+" "+e[3]+"년 "+e[4]+"% (공동주택 외 용도는 참고값)"}};ST.items=[{name:"지붕 방수 (예제)",qty:"1200",unit:"㎡",pick:-1,adv:"수선 주기가 길어 유지관리비 감소",dis:"초기비 증가",cau:"바탕 함수율 · 이음부 처리 확인",eff:"누수 위험 감소",alts:[{name:"우레탄 도막 방수",desc:"예제 — 노출 우레탄 3mm",uc:"38000",extra:"",am:"600000",ae:"",dem:"",reps:[{lbl:"방수 전면수리",cyc:"12",rate:"100",uc:""}],sc:["7","6","6","8","7"]},{name:"개량 아스팔트 시트 방수",desc:"예제 — 복층 시트 + 보호층",uc:"46000",extra:"",am:"400000",ae:"",dem:"",reps:[t(0)],sc:["8","8","7","6","7"]}]},{name:"외벽 도장 (예제)",qty:"3400",unit:"㎡",pick:-1,adv:"",dis:"",cau:"",eff:"",alts:[{name:"수성 페인트",desc:"예제",uc:"9000",extra:"",am:"",ae:"",dem:"",reps:[t(6)],sc:["6","5","6","9","6"]},{name:"불소수지 도료",desc:"예제 — 주기 15년 가정(시험값)",uc:"14000",extra:"",am:"",ae:"",dem:"",reps:[{lbl:"전면도장",cyc:"15",rate:"100",uc:""}],sc:["8","9","8","7","8"]}]}],ST.crit=DEF_CRIT.map(t=>Object.assign({},t)),renderCrit(),renderItems(),saveState(),mmToast("예제(시험값)를 불러왔습니다")}function svgCum(t,e,s){const c=62,n=s.N,a=e.R.flatMap(t=>t.cum),l=Math.max(...a,1),i=Math.min(0,...a),r=t=>c+568*t/n,o=t=>10+136*(1-(t-i)/(l-i||1)),d=["#785a28","#2563eb","#16a34a","#dc2626"],u=["","6 3","2 2","8 3 2 3"];let m="";for(let t=0;t<=4;t++){const e=i+(l-i)*t/4,s=o(e);m+=`<line x1="62" y1="${s.toFixed(1)}" x2="630" y2="${s.toFixed(1)}" stroke="#e2e8f0"/><text x="58" y="${(s+3).toFixed(1)}" font-size="9" text-anchor="end" fill="#475569">${(e/1e6).toFixed(e/1e6>=100?0:1)}</text>`}const p=n<=20?5:n<=50?10:20;for(let t=0;t<=n;t+=p)m+=`<text x="${r(t).toFixed(1)}" y="162" font-size="9" text-anchor="middle" fill="#475569">${t}</text>`;return`<div class="lcc-chart"><svg viewBox="0 0 640 170" width="100%" height="170" xmlns="http://www.w3.org/2000/svg"><text x="4" y="12" font-size="9" fill="#475569">백만원</text>${m}<line x1="62" y1="10" x2="62" y2="146" stroke="#94a3b8"/>${e.R.map((t,s)=>`<polyline fill="none" stroke="${d[s]}" stroke-width="${0===s||s===e.pick?2:1.3}" ${u[s]?`stroke-dasharray="${u[s]}"`:""} points="${t.cum.map((t,e)=>r(e).toFixed(1)+","+o(t).toFixed(1)).join(" ")}"/>`).join("")}<text x="630" y="162" font-size="9" text-anchor="end" fill="#475569">년</text></svg><div class="lcc-lgw">${e.R.map((e,s)=>`<span class="lcc-lg"><i style="border-top:2px ${u[s]?"dashed":"solid"} ${d[s]}"></i>${esc(t.alts[s].name||ALPH(s))}</span>`).join("")}</div></div>`}function condText(t){return`분석기간 ${t.N}년 · ${"cap"===t.mode?"건설사업비용 관점(할인율 미적용)":`할인율 ${t.rp}%(실질${t.src?", 출처: "+esc(t.src):", 출처 미기재"})`} · 가격 기준연도 ${esc(t.base||"미기재")} · 잔존가치 ${t.res?"반영(정액)":"미반영"} · 불변가격 · 가치점수 ${t.T>0?"사업 전체 기준(총공사비 T "+won(t.T)+"원)":"항목 기준(총공사비 T 미입력)"}${chk("cBase5")?" · 원안 전 항목 5점(P1 = 50)":""}`}function repA4(t){const e=t.C;let s="";const c=t.list.map((t,e)=>({x:t,it:ST.items[e],k:e})).filter(t=>t.x);s+='<div class="a4-sub">▣ 1. 분석 결과 요약 (현재가치, 원)</div><table class="a4-cmp lcc-a4"><thead><tr><th>항 목</th><th>대 안</th><th>초기비</th><th>유지관리비</th><th>LCC</th><th>원안 대비</th><th>순위</th><th>P</th><th>V</th></tr></thead><tbody>'+c.map(t=>t.x.R.map((e,s)=>`<tr${s===t.x.pick?' class="pk"':""}>${0===s?`<td rowspan="${t.x.R.length}" class="l"><b>${esc(t.it.name||"항목 "+(t.k+1))}</b><br><span class="u">${esc(won(num(t.it.qty)))} ${esc(t.it.unit)}</span></td>`:""}<td class="l">${esc(t.it.alts[s].name||ALPH(s))}${0===s?" (원안)":s===t.x.pick?" ★":""}</td><td>${won(e.init)}</td><td>${won(e.om)}</td><td><b>${won(e.lcc)}</b></td><td>${0===s?"—":spct(e.rate)}</td><td>${e.rank}</td><td>${f1(e.P)}</td><td>${f1(e.V)}</td></tr>`).join("")).join("")+"</tbody></table>";let n=0,a=0;return c.forEach(t=>{t.x.pick>0&&(n+=t.x.R[0].lcc,a+=t.x.R[t.x.pick].lcc)}),s+=`<div class="a4-note">· 원안 합계 ${won(n)}원 → 개선안(★) 합계 ${won(a)}원 · 절감 ${sav(n-a)}원${n>0?" ("+spct((n-a)/n*100)+")":""} · ★ = 항목별 개선안(지정 또는 LCC 최소)</div>`,c.forEach((t,c)=>{const n=t.it,a=t.x;if(s+=`<div class="a4-sub">▣ 2-${c+1}. ${esc(n.name||"항목 "+(t.k+1))} <span style="font-weight:700;color:#64748b;font-size:10.5px;">— 수량 ${esc(won(num(n.qty)))} ${esc(n.unit)}</span></div>`,s+=`<table class="a4-cmp lcc-a4"><thead><tr><th class="lbl">구 분</th>${a.R.map((t,e)=>`<th>${esc(n.alts[e].name||ALPH(e))}${0===e?" (원안)":e===a.pick?" ★":""}</th>`).join("")}</tr></thead><tbody>`+[["재료 · 공법",(t,e)=>esc(n.alts[e].desc||"—"),1],["초기 단가 · 직접비 (원/"+esc(n.unit)+")",(t,e)=>won(num(n.alts[e].uc))+(num(n.alts[e].ovh)>0?'<span class="u"> × (1+'+esc(n.alts[e].ovh)+"%)</span>":"")],["초기비",t=>won(t.init)],["수선 · 교체 계획",(t,e)=>(n.alts[e].reps||[]).filter(t=>num(t.cyc)>0&&num(t.rate)>0).map(t=>esc((t.lbl||"수선")+" "+t.cyc+"년 "+t.rate+"%"+(""!==t.uc&&null!=t.uc?" @"+won(num(t.uc)):""))+(t.src?" ※":"")).join("<br>")||"—",1],["수선 · 교체 (PV)",t=>won(t.rep)],["연간비 (원/년 → PV)",t=>won(t.A)+" → "+won(t.ann)],["철거비 (PV)",t=>won(t.dem)],["잔존가치 (PV)",t=>t.res?"−"+won(t.res)+`<span class="u"> (${Math.round(100*t.frac)}% 잔존)</span>`:"0"],["<b>LCC</b>",t=>"<b>"+won(t.lcc)+"</b>"],["연등가 (원/년)",t=>won(t.euac)],["원안 대비",(t,e)=>0===e?"—":sav(t.save)+" ("+spct(t.rate)+")"],["P / V",t=>f1(t.P)+" / "+f1(t.V)]].map(([t,e,s])=>`<tr><th class="lbl">${t}</th>${a.R.map((t,c)=>`<td${s?' class="l"':""}>${e(t,c)}</td>`).join("")}</tr>`).join("")+"</tbody></table>","cap"!==e.mode&&(s+=svgCum(n,a,e)),a.pick>0&&"cap"!==e.mode){const t=sens(n,e,a.pick);s+=`<table class="a4-cmp lcc-a4 lcc-sens"><thead><tr><th class="lbl">민감도</th>${t.rs.concat(t.cs).map(t=>`<th>${esc(t.lbl)}</th>`).join("")}</tr></thead><tbody>`+[0,1].map(e=>`<tr><th class="lbl">${0===e?"원안":"개선안 ★"}</th>${t.rs.concat(t.cs).map(t=>`<td>${won(t.v[e])}</td>`).join("")}</tr>`).join("")+`<tr><th class="lbl">유리한 안</th>${t.rs.concat(t.cs).map(t=>`<td>${t.v[1]<t.v[0]?"개선안":t.v[1]>t.v[0]?"원안":"같음"}</td>`).join("")}</tr></tbody></table>`}(n.alts||[]).some(t=>(t.reps||[]).some(t=>t.src))&&(s+='<div class="a4-note">※ 공동주택관리법 시행규칙 별표 1 장기수선계획 수립기준의 주기 · 수선율(공동주택 외 용도는 참고값)</div>')}),c.length||(s='<div class="a4-note" style="padding:24px;text-align:center;">출력할 항목이 없습니다 — 「⚖️ 조건 · 대안」에서 분석 조건(N · r) · 수량 · 대안 초기 단가를 넣으세요.</div>'),s}function veA4(t){const e=t.C,s="cap"===e.mode;let c="";const n=t.list.map((t,e)=>({x:t,it:ST.items[e],k:e})).filter(t=>t.x&&t.x.pick>0);return n.forEach((t,n)=>{const a=t.it,l=t.x,i=l.R[0],r=l.R[l.pick],o=a.alts[0],d=a.alts[l.pick],u="T"===l.basis,m=u?e.T:i.init,p=u?e.T-(i.init-r.init):r.init;c+=`<div class="a4-sub">▣ 제안 ${n+1}. ${esc(a.name||"항목 "+(t.k+1))}</div>`,c+=`<table class="a4-cmp lcc-a4 lcc-form"><tbody>\n      <tr><th class="lbl">사 업 명</th><td class="l" colspan="4">${esc(valOf("projectName")||"-")}</td><th class="lbl">제안자</th><td class="l" colspan="3">${esc(valOf("author")||"-")}</td></tr>\n      <tr><th class="lbl">제 안 명</th><td class="l" colspan="8">${esc((a.name||"")+" — "+(o.name||"원안")+" → "+(d.name||ALPH(l.pick)))}</td></tr>\n      <tr><th class="lbl" rowspan="2">제안 내용</th><th colspan="4">개 선 전</th><th colspan="4">개 선 후</th></tr>\n      <tr><td class="l" colspan="4">${esc(o.name||"원안")}${o.desc?"<br>"+esc(o.desc):""}</td><td class="l" colspan="4">${esc(d.name||"")}${d.desc?"<br>"+esc(d.desc):""}</td></tr>\n    </tbody></table>`,c+=`<table class="a4-cmp lcc-a4 lcc-form"><thead><tr><th class="lbl" rowspan="2">경제성<br>평가 결과</th><th colspan="5">${s?"건설사업비용 절감효과":"생애주기비용(LCC) 절감효과"} (원)</th><th colspan="3">가치향상효과</th></tr>\n      <tr><th>① 건설사업비용</th><th>② 유지관리비용</th><th>③ 계(LCC) = ①+②</th><th>④ 절감액 = L1−L2</th><th>절감율 (④/L1×100%)</th><th>⑤ 성능점수 P</th><th>⑥ 가치점수 V</th><th>가치향상도 {(V2−V1)/V1×100%}</th></tr></thead><tbody>\n      <tr><th class="lbl">개선전</th><td>${won(m)}</td><td>${won(i.om)}</td><td>L1 = ${won(m+i.om)}</td><td rowspan="2">${sav(i.lcc-r.lcc)}</td><td rowspan="2">${spct(m+i.om>0?(i.lcc-r.lcc)/(m+i.om)*100:NaN)}</td><td>P1 = ${f1(i.P)}</td><td>V1 = ${f1(i.V)}</td><td rowspan="2">${spct(l.vUp)}</td></tr>\n      <tr><th class="lbl">개선후</th><td>${won(p)}</td><td>${won(r.om)}</td><td>L2 = ${won(p+r.om)}</td><td>P2 = ${f1(r.P)}</td><td>V2 = ${f1(r.V)}</td></tr>\n      ${u?`<tr><td class="l" colspan="9">① 건설사업비용은 사업 전체 기준 — 총공사비 T ${won(e.T)}원(개선후 = T − 초기비 절감 ${won(i.init-r.init)}원) · 이 제안 항목의 초기비 원안 ${won(i.init)}원 → 대안 ${won(r.init)}원 · C<sub>rel</sub> = L2 ÷ L1 = ${isFinite(r.idx)?r.idx.toFixed(4):"—"}</td></tr>`:""}\n    </tbody></table>`,c+=`<table class="a4-cmp lcc-a4 lcc-form"><tbody><tr><th class="lbl" rowspan="2">제안의<br>특징</th><th>장 점</th><th>단 점</th><th>시공 시 주의할 점</th></tr>\n      <tr><td class="l">${esc(a.adv||"—").replace(/\n/g,"<br>")}</td><td class="l">${esc(a.dis||"—").replace(/\n/g,"<br>")}</td><td class="l">${esc(a.cau||"—").replace(/\n/g,"<br>")}</td></tr>\n      <tr><th class="lbl">효 과<br>(기술성)</th><td class="l" colspan="3">${esc(a.eff||"—").replace(/\n/g,"<br>")}</td></tr></tbody></table>`,c+=`<div class="a4-note">※ 유지관리비용은 현재가치(${condText(e)}) · 성능 · 가치점수 산식은 아래 「계산 방법」 · 가치점수 V = P ÷ Crel(${"T"===l.basis?"사업 전체 기준: (T − ΔI + Ma) ÷ (T + Mo)":"항목 기준: LCC ÷ L1 — 총공사비 T 미입력"})${chk("cBase5")?" · 원안 전 항목 5점":""}${s?" · 건설사업비용 관점(유지관리비용 0)":""}</div>`}),n.length||(c='<div class="a4-note" style="padding:24px;text-align:center;">제안서로 낼 항목이 없습니다 — 항목마다 대안이 2개 이상이고 계산이 되어야 합니다.</div>'),c}function renderResult(){const t=calcAll(),e=t.C,s="ve"===valOf("outKind");window._s=Object.assign(window._s||{},{FL:t.list.some(t=>t)?1:0}),txt("r-title",s?"cap"===e.mode?"건 설 사 업 비 용 절 감 제 안 서":"생애주기비용절감 · 가치향상 제안서":"cap"===e.mode?"건 설 사 업 비 용 비 교 분 석 서":"생 애 주 기 비 용 (LCC) 분 석 서"),txt("r-projectName",valOf("projectName")||"-"),txt("r-siteLoc",valOf("siteLoc")||"-"),txt("r-client",valOf("client")||"-"),txt("r-date",formatDateKR(valOf("reportDate"))||"-"),txt("r-date2",formatDateKR(valOf("reportDate"))||"-"),txt("r-sign-name",valOf("author")||"-"),txt("r-mode","cap"===e.mode?"건설사업비용":"생애주기비용(LCC)"),set("r-cond",e.ok?condText(e):"분석 조건 입력 필요(분석기간 · 할인율)"),txt("r-submit",s?"위와 같이 설계VE 제안서를 제출합니다.":"위와 같이 생애주기비용을 분석하였습니다.");const c=warnList();if(set("r-body",(s?veA4(t):repA4(t))+(c.length?`<div class="a4-note lcc-a4warn">⚠ 입력 확인: ${c.slice(0,5).map(esc).join(" / ")}${c.length>5?" … 외 "+(c.length-5)+"건":""}</div>`:"")),"function"==typeof markLongTables){const t=document.getElementById("a4Page");t&&markLongTables(t)}}function downloadCSV(){const t=calcAll();if(!t.list.some(t=>t))return void mmToast("⚠️ 먼저 분석 조건과 대안을 넣으세요");const e=t=>'"'+String(null==t?"":t).replace(/"/g,'""')+'"',s=t=>isFinite(t)?Math.round(t):"",c=[];c.push([e("분석 조건"),e(condText(t.C).replace(/<[^>]+>/g,""))].join(",")),c.push(["항목","수량","단위","대안","원안 여부","초기비(제경비 포함)","수선교체PV","연간비PV","철거비PV","잔존가치PV","유지관리비용","LCC","연등가","원안대비절감","절감율%","순위","P","V"].map(e).join(",")),t.list.forEach((t,n)=>{if(!t)return;const a=ST.items[n];t.R.forEach((n,l)=>c.push([a.name,a.qty,a.unit,a.alts[l].name||ALPH(l),0===l?"원안":l===t.pick?"개선안":"",s(n.init),s(n.rep),s(n.ann),s(n.dem),s(n.res),s(n.om),s(n.lcc),s(n.euac),l?s(n.save):"",l&&isFinite(n.rate)?n.rate.toFixed(2):"",n.rank,isFinite(n.P)?n.P.toFixed(1):"",isFinite(n.V)?n.V.toFixed(1):""].map(e).join(",")))}),c.push(e("가치점수 기준: "+(t.C.T>0?"사업 전체(총공사비 T)":"항목")+" · 원안 5점 고정 "+(chk("cBase5")?"예":"아니오"))),c.push(e("MANMIN LCC · VE 대안 비교 v6.1.0 · 현재가치(원) · 설계VE 지침 제2조제16호 · 별표 1 주기는 공동주택 기준(다른 용도 참고값)"));const n=(valOf("projectName")||"LCC").replace(/[\\/:*?"<>|\s]+/g,"_").slice(0,40)+"_"+getTodayISO(),a=new Blob(["\ufeff"+c.join("\r\n")],{type:"text/csv;charset=utf-8"}),l=URL.createObjectURL(a),i=document.createElement("a");i.href=l,i.download="LCC분석_"+n+".csv",document.body.appendChild(i),i.click(),i.remove(),setTimeout(()=>URL.revokeObjectURL(l),4e3),mmToast("🧾 LCC CSV 저장")}const SAVE_IDS=["cN","cR","cRsrc","cBase","cMode","cT","projectName","siteLoc","client","author","outKind"];let _restoring=!1;function saveState(){if(_restoring)return;const t={v:1,tool:"56 LCC · VE v6.1.0",saved:(new Date).toISOString(),cRes:chk("cRes"),cBase5:chk("cBase5"),items:ST.items,crit:ST.crit};if(SAVE_IDS.forEach(e=>t[e]=valOf(e)),lsSet(SAVE_KEY,JSON.stringify(t))){const t=new Date;txt("saveStat","✓ 저장 "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0"))}}function sanitize(t){const e=t=>null==t?"":String(t).slice(0,400),s=(Array.isArray(t.items)?t.items:[]).slice(0,10).map(t=>({name:e(t.name),qty:e(t.qty),unit:e(t.unit)||"㎡",pick:Number.isInteger(t.pick)?t.pick:-1,adv:e(t.adv),dis:e(t.dis),cau:e(t.cau),eff:e(t.eff),alts:(Array.isArray(t.alts)?t.alts:[]).slice(0,4).map((t,s)=>({name:e(t.name),desc:e(t.desc),uc:e(t.uc),ovh:e(t.ovh),extra:e(t.extra),am:e(t.am),ae:e(t.ae),dem:e(t.dem),reps:(Array.isArray(t.reps)?t.reps:[]).slice(0,12).map(t=>({lbl:e(t.lbl),cyc:e(t.cyc),rate:e(t.rate),uc:e(t.uc),src:e(t.src)})),sc:(Array.isArray(t.sc)?t.sc:[]).slice(0,24).map(e)}))})).filter(t=>t.alts.length>=2),c=(Array.isArray(t.crit)?t.crit:[]).slice(0,24).map(t=>({n:e(t.n),w:e(t.w)}));return{items:s,crit:c.length?c:DEF_CRIT.map(t=>Object.assign({},t))}}function restoreState(){let t=null;try{t=JSON.parse(lsGet(SAVE_KEY)||"null")}catch(e){t=null}if(!t||1!==t.v)return;_restoring=!0,SAVE_IDS.forEach(e=>{const s=document.getElementById(e);if(s&&null!=t[e]&&""!==t[e]){if("SELECT"===s.tagName&&![...s.options].some(s=>s.value===t[e]))return;s.value=String(t[e])}});const e=document.getElementById("cRes");e&&null!=t.cRes&&(e.checked=!!t.cRes);const s=document.getElementById("cBase5");s&&null!=t.cBase5&&(s.checked=!!t.cBase5);const c=sanitize(t);ST.items=c.items,ST.crit=c.crit,_restoring=!1}function refTabs(){txt("refRepN",BYL1.length+"줄 (원문 그대로)"),set("refRep","<thead><tr><th>구분</th><th>공사종별</th><th>수선방법</th><th>수선주기(년)</th><th>수선율(%)</th><th>비고</th></tr></thead><tbody>"+BYL1.map((t,e)=>`<tr><td class="l">${e&&BYL1[e-1][0]===t[0]?"":esc(t[0])}</td><td class="l">${esc(t[1])}</td><td>${esc(t[2])}</td><td>${t[3]}</td><td>${t[4]}</td><td class="l">${esc(t[5])}</td></tr>`).join("")+"</tbody>")}function switchTab(t){document.querySelectorAll(".tab-btn").forEach(e=>e.classList.toggle("active",e.dataset.tab===t)),document.querySelectorAll(".tab-panel").forEach(e=>e.classList.toggle("active",e.id==="tab-"+t)),"result"===t&&renderResult()}function doPrint(){renderResult(),document.querySelectorAll(".tab-btn").forEach(t=>t.classList.toggle("active","result"===t.dataset.tab)),document.querySelectorAll(".tab-panel").forEach(t=>t.classList.toggle("active","tab-result"===t.id)),setTimeout(function(){window.focus(),window.print()},400)}function switchSec(t){document.querySelectorAll(".fml-itab").forEach(t=>t.classList.remove("on")),document.querySelectorAll(".fml-panel").forEach(t=>t.classList.remove("on")),t.classList.add("on"),document.getElementById(t.dataset.sec).classList.add("on")}function openModal(){document.getElementById("fmlOverlay").classList.remove("hidden"),document.body.style.overflow="hidden",document.querySelectorAll(".fml-itab").forEach(t=>t.classList.remove("on")),document.querySelectorAll(".fml-panel").forEach(t=>t.classList.remove("on"));const t=document.getElementById("sec-howto");t&&t.classList.add("on");const e=document.querySelector(".fml-itab");e&&e.classList.add("on");const s=document.querySelector(".fml-bd");s&&(s.scrollTop=0)}function closeModal(){document.getElementById("fmlOverlay").classList.add("hidden"),document.body.style.overflow=""}function scaleA4(){var t=document.getElementById("a4ScaleWrap"),e=document.getElementById("a4Wrap");if(t&&e){if(window.matchMedia("print").matches)return t.style.transform="none",void(t.style.height="");var s=getComputedStyle(e),c=e.clientWidth-(parseFloat(s.paddingLeft)||0)-(parseFloat(s.paddingRight)||0);if(c<=0)return t.style.transform="none",void(t.style.height="");var n=Math.max(.05,Math.min(1,c/794));t.style.transform="scale("+n.toFixed(5)+")";var a=document.getElementById("a4Page"),l=a?a.offsetHeight:1123;t.style.height=l*n+"px"}}document.getElementById("fmlOverlay").addEventListener("click",function(t){t.target===this&&closeModal()}),document.addEventListener("keydown",function(t){"Escape"===t.key&&closeModal()}),document.getElementById("reportDate").value=getTodayISO(),document.getElementById("cN").value="30",restoreState(),renderCrit(),renderItems(),refTabs(),window._scaleA4=scaleA4,window.addEventListener("resize",scaleA4);var _origSwitchTab=window.switchTab;window.switchTab=function(t){_origSwitchTab(t),"result"===t&&setTimeout(scaleA4,60)},setTimeout(scaleA4,100);</script>
+
+<div id="ios-modal-dem">
+  <div class="dm-hdr">
+    <div class="dm-title">📱 홈 화면에 추가하기 (iOS)</div>
+    <button class="dm-cls" onclick="document.getElementById('ios-modal-dem').classList.remove('show')">✕</button>
+  </div>
+  <div class="dm-step"><div class="dm-num">1</div><div class="dm-txt">Safari 하단 <strong>공유 버튼</strong> (□↑) 을 탭하세요</div></div>
+  <div class="dm-step"><div class="dm-num">2</div><div class="dm-txt">스크롤해서 <strong>홈 화면에 추가</strong>를 탭하세요</div></div>
+  <div class="dm-step"><div class="dm-num">3</div><div class="dm-txt">오른쪽 상단 <strong>추가</strong>를 탭하면 완료!</div></div>
+  <div class="dm-foot">LCC · VE 대안 비교를 홈 화면에서 오프라인으로도 사용 가능합니다 ✓ (기준표 내장)</div>
+</div>
+
+<div id="pwa-banner" class="pwa-install-banner" style="display:none;">
+  <img src="./icons/brand-icon.jpg" alt="LCC비교 MANMIN"/>
+  <div class="pwa-banner-text">
+    <div class="pwa-banner-title">📲 LCC비교 앱으로 설치!</div>
+    <div class="pwa-banner-desc">홈화면 추가 → 오프라인 LCC 비교 · 빠른 실행</div>
+  </div>
+  <div class="pwa-banner-btns">
+    <button class="pwa-btn-dismiss" onclick="window.pwaDismiss&&window.pwaDismiss()">나중에</button>
+    <button class="pwa-btn-install" id="pwa-install-btn">설치하기</button>
+  </div>
+</div>
+
+<script>!function(){var e=null,t=/iphone|ipad|ipod/i.test(navigator.userAgent),n=window.matchMedia("(display-mode:standalone)").matches||!!navigator.standalone;"serviceWorker"in navigator&&window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(function(e){console.log("[PWA] SW 등록 완료:",e.scope),e.addEventListener("updatefound",function(){var t=e.installing;t&&t.addEventListener("statechange",function(){if("installed"===t.state&&navigator.serviceWorker.controller){var e=document.createElement("div");e.style.cssText="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:9999;background:#0c4da2;color:#fff;padding:10px 20px;border-radius:12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(12,77,162,.5);white-space:nowrap;font-family:inherit;",e.innerHTML='<span>🔄 새 버전 준비됨</span><button onclick="navigator.serviceWorker.ready.then(function(r){if(r.waiting)r.waiting.postMessage({type:\'SKIP_WAITING\'});});this.parentNode.remove();location.reload();" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:5px 12px;border-radius:7px;cursor:pointer;font-weight:800;font-family:inherit;">지금 적용</button><button onclick="this.parentNode.remove()" style="background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:16px;padding:0 4px;">✕</button>',document.body.appendChild(e),setTimeout(function(){e.parentNode&&e.remove()},8e3)}})})}).catch(function(e){console.warn("[PWA] SW 등록 실패:",e)}),navigator.serviceWorker.addEventListener("controllerchange",function(){window._pwaR||(window._pwaR=!0,location.reload())})}),window.addEventListener("beforeinstallprompt",function(t){t.preventDefault(),e=t;var o=document.getElementById("pwa-hdr-btn");o&&o.classList.add("visible"),sessionStorage.getItem("pwa-dismissed")||n||setTimeout(function(){var e=document.getElementById("pwa-banner");e&&(e.style.display="flex")},2e3)}),document.addEventListener("DOMContentLoaded",function(){var e;t&&!n&&((e=document.getElementById("pwa-hdr-btn"))&&e.classList.add("visible"),sessionStorage.getItem("pwa-dismissed")||setTimeout(function(){var e=document.getElementById("ios-modal-dem");e&&e.classList.add("show")},2e3));n&&((e=document.getElementById("pwa-hdr-btn"))&&(e.style.display="none"));var o=document.getElementById("pwa-install-btn");o&&o.addEventListener("click",function(){window.pwaTriggerInstall&&window.pwaTriggerInstall()})}),window.pwaTriggerInstall=function(){var o=document.getElementById("pwa-banner");if(o&&(o.style.display="none"),!t||n){if(!e)return n?void alert("✅ 이미 앱으로 설치되어 있습니다."):void alert("📱 브라우저 메뉴 → 앱 설치 / 홈 화면에 추가를 선택하세요.");e.prompt(),e.userChoice.then(function(t){if("accepted"===t.outcome){var n=document.getElementById("pwa-hdr-btn");n&&n.classList.remove("visible")}e=null})}else{var a=document.getElementById("ios-modal-dem");a&&a.classList.add("show")}},window.pwaDismiss=function(){var e=document.getElementById("pwa-banner");e&&(e.style.transition="transform .3s,opacity .25s",e.style.transform="translateY(120%)",e.style.opacity="0",setTimeout(function(){e.style.display="none",e.style=""},330));try{sessionStorage.setItem("pwa-dismissed","1")}catch(e){}},window.addEventListener("appinstalled",function(){var t=document.getElementById("pwa-hdr-btn"),n=document.getElementById("pwa-banner");t&&t.classList.remove("visible"),n&&(n.style.display="none"),e=null})}();</script>
+<script>function mmSafeCuts(t){var e=t.getBoundingClientRect(),n=[];return t.querySelectorAll(".a4-head2,table.a4-tbl tbody tr,table.a4-meta-table tr").forEach(function(t){n.push(t.getBoundingClientRect().bottom-e.top)}),t.querySelectorAll(".a4-sub").forEach(function(t){n.push(t.getBoundingClientRect().top-e.top)}),n.push(t.scrollHeight),n.sort(function(t,e){return t-e}),n.filter(function(t,e,n){return 0===e||t-n[e-1]>.5})}function mmPickCut(t,e,n){for(var o=0,a=0;a<t.length;a++)if(t[a]>e+1&&t[a]<=n)o=t[a];else if(t[a]>n)break;return o}function mmContentHeight(t){var e=t.getBoundingClientRect(),n=0;t.querySelectorAll("*").forEach(function(t){var o=getComputedStyle(t);if("none"!==o.display&&"hidden"!==o.visibility){var a=t.getBoundingClientRect().bottom-e.top;a>n&&(n=a)}});var o=parseFloat(getComputedStyle(t).paddingBottom)||0,a=Math.ceil(n+o);return a>0&&a<t.scrollHeight?a:t.scrollHeight}var MM_PAGE={W:794,H:1123,MT:14,MR:12,MB:22,ML:14};function markLongTables(t){t.querySelectorAll("table.a4-tbl,table.a4-meta-table").forEach(function(t){t.classList.toggle("long",t.getBoundingClientRect().height>986.8285714285714||t.classList.contains("shadow")||t.classList.contains("splitok"))})}function mmBlocks(t){var e=t.getBoundingClientRect(),n=[],o=null;return Array.prototype.forEach.call(t.children,function(t){var a=t.getBoundingClientRect();if(!(a.height<=0)){var i=parseFloat(getComputedStyle(t).marginBottom)||0,l=a.top-e.top,r=a.bottom-e.top+i;return t.classList.contains("a4-sub")?(o&&n.push(o),void(o={top:l,bot:r})):o?(n.push({top:o.top,bot:r,split:t.classList.contains("long")}),void(o=null)):void n.push({top:l,bot:r,split:t.classList.contains("long")})}}),o&&n.push(o),n.sort(function(t,e){return t.top-e.top}),n}function mmSegments(t){var e=210/MM_PAGE.W,n=getComputedStyle(t),o=parseFloat(n.paddingTop)||0,a=parseFloat(n.paddingBottom)||0,i=(297-MM_PAGE.MT-MM_PAGE.MB)/e,l=mmContentHeight(t),r=Math.max(o,l-a),s=mmBlocks(t);if(!s.length)return[[o,r]];for(var m=mmSafeCuts(t),d=[],c=o,u=0,h=0;u<s.length&&h++<120;){for(var g=c+i,f=u,p=c;f<s.length&&s[f].bot<=g+.5;)p=s[f].bot,f++;if(f!==u){if(f<s.length&&s[f].split&&g-p>.25*i){var v=mmPickCut(m,p,g);if(v>s[f].top+20){d.push([c,v]),c=v,s[f].top=v,u=f;continue}}d.push([c,p]),c=p,u=f}else{var M=mmPickCut(m,c,g);(!M||M<=c+1)&&(M=g),d.push([c,M]),M>=s[u].bot-.5&&u++,c=M}}return r-c>5&&d.push([c,r]),d.length?d:[[o,r]]}function mmDownload(t,e){var n=document.createElement("a");n.download=e,n.href=t,document.body.appendChild(n),n.click(),document.body.removeChild(n)}function mmCloseSheet(){var t=document.getElementById("mm-save-ov");t&&t.classList.remove("show")}function mmOpenSheet(t,e){var n=document.getElementById("mm-save-ov");n&&n.remove();var o=document.createElement("div");o.id="mm-save-ov";var a="";t.forEach(function(t,e){a+='<div class="mm-shot"><img src="'+t+'" alt="'+(e+1)+'쪽 미리보기"/><button class="mm-shot-btn" data-i="'+e+'">🖼 '+(e+1)+"쪽 저장</button></div>"}),o.innerHTML='<div class="mm-sheet" role="dialog" aria-modal="true" aria-label="산출서 저장"><div class="mm-sheet-head"><div><div class="mm-sheet-title">산출서 저장 · 총 '+t.length+'매</div><div class="mm-sheet-note">'+(t.length>1?"브라우저가 연속 다운로드를 차단하므로 쪽별로 저장합니다.":"미리보기를 확인하고 저장하세요.")+'</div></div><button class="btn-export mm-btn-close" id="mm-sheet-x">✕ 닫기</button></div><div class="mm-sheet-body'+(t.length>1?" multi":"")+'">'+a+'</div><div class="mm-sheet-foot"><button class="btn-export mm-btn-jpg" id="mm-save-all">🖼 전체 저장 ('+t.length+"매)</button></div></div>",document.body.appendChild(o),o.classList.add("show"),o.querySelectorAll(".mm-shot-btn").forEach(function(n){n.addEventListener("click",function(){mmDownload(t[+n.getAttribute("data-i")],e+"_"+(+n.getAttribute("data-i")+1)+"of"+t.length+".jpg")})}),document.getElementById("mm-sheet-x").addEventListener("click",mmCloseSheet),o.addEventListener("click",function(t){t.target===o&&mmCloseSheet()}),document.getElementById("mm-save-all").addEventListener("click",function(){t.forEach(function(n,o){setTimeout(function(){mmDownload(n,e+"_"+(o+1)+"of"+t.length+".jpg")},400*o)})})}window.exportA4Jpg=function(){var t=document.getElementById("a4Page");if(t)if(window._s&&window._s.FL){renderResult(),mmToast("📸 JPG 생성 중...");var e=document.getElementById("a4ScaleWrap"),n=e?e.style.transform:"";e&&(e.style.transform="none"),t.offsetHeight;var o=function(){e&&(e.style.transform=n)};markLongTables(t);var a=mmSegments(t),i=Math.max(mmContentHeight(t),1);html2canvas(t,{scale:2,useCORS:!0,allowTaint:!1,backgroundColor:"#ffffff",logging:!1,width:t.scrollWidth,height:i,windowWidth:t.scrollWidth,windowHeight:i,scrollX:0,scrollY:0}).then(function(e){o();var n=new Date,i="LCC분석서_MANMIN-Ver6.1_"+(n.getFullYear()+""+String(n.getMonth()+1).padStart(2,"0")+String(n.getDate()).padStart(2,"0")+"_"+String(n.getHours()).padStart(2,"0")+String(n.getMinutes()).padStart(2,"0"));if(!a||!a.length)return mmDownload(e.toDataURL("image/jpeg",.95),i+".jpg"),void mmToast("✅ JPG 저장 완료!");var l=e.width/t.scrollWidth,r=MM_PAGE.W,s=MM_PAGE.H,m=210/r,d=MM_PAGE.MT/m,c=a.map(function(t,n){var o=Math.max(1,Math.round((t[1]-t[0])*l)),i=document.createElement("canvas");i.width=Math.round(r*l),i.height=Math.round(s*l);var c=i.getContext("2d");if(c.fillStyle="#ffffff",c.fillRect(0,0,i.width,i.height),c.drawImage(e,0,Math.round(t[0]*l),e.width,o,0,Math.round(d*l),e.width,o),a.length>1){var u=Math.round(9*l);c.fillStyle="#9CA3AF",c.font="700 "+u+'px Orbitron, "JetBrains Mono", monospace',c.textAlign="left",c.textBaseline="alphabetic",c.fillText(n+1+" / "+a.length,Math.round(MM_PAGE.ML/m*l),Math.round((MM_PAGE.H-MM_PAGE.MB/m+u/l*.4)*l))}return i.toDataURL("image/jpeg",.95)});mmOpenSheet(c,i),mmToast(c.length>1?"📄 "+c.length+"매로 나눴습니다":"📄 미리보기에서 저장하세요")}).catch(function(t){o(),mmToast("❌ JPG 저장 실패: "+t.message)})}else mmToast("⚠️ 먼저 분석 조건과 대안을 넣으세요");else mmToast("산출서 미리보기 탭으로 이동 후 시도하세요")};</script>
+<script>function mmToast(e){var t=document.getElementById("mm-toast");t||((t=document.createElement("div")).id="mm-toast",t.className="toast",document.body.appendChild(t)),t.textContent=e,t.classList.add("show"),clearTimeout(t._tm),t._tm=setTimeout(function(){t.classList.remove("show")},2200)}!function(){function e(){window._s}var t=window.renderCompare,n=window.renderResult;"function"==typeof t&&(window.renderCompare=function(){var n=t.apply(this,arguments);return e(),n}),"function"==typeof n&&(window.renderResult=function(){var e,t=n.apply(this,arguments);return(e=document.getElementById("a4Page"))&&"function"==typeof markLongTables&&markLongTables(e),"function"==typeof scaleA4&&setTimeout(scaleA4,0),t}),e(),window.addEventListener("resize",function(){"function"==typeof scaleA4&&scaleA4()}),document.fonts&&document.fonts.ready&&document.fonts.ready.then(function(){"function"==typeof scaleA4&&scaleA4()})}();</script>
+
+<footer class="mm-foot no-print">
+  <div class="foot-inner">
+    <div>
+      <div class="foot-nm">MANMIN Ver-6.1</div>
+      <div class="foot-desc">LCC · VE 대안 비교 | 생애주기비용 현재가치 · 설계VE 지침 별지 제7호 형식 제안서 · 공동주택 장기수선 별표 1(참고값) · 할인율은 사용자 입력</div>
+    </div>
+    <div class="foot-copy">ARCHITECT KIM MANMIN © 2026 · 무단 복제 · 재배포 금지</div>
+  </div>
+</footer>
+<script id="mm-mono-print">!function(){if(!window.__mmMono){window.__mmMono=1;var t=[],e=new Map,r=[],n=/^[\s✓✔✗✘○●◎△×▲▼⚠️✅❌🟢🔴🟠🟡·:()\[\]【】「」]*(기준\s*(미달|충족|만족|초과)|미달|달성|미달성|합격|불합격|적합|부적합|만족|불만족|충족|미충족|OK|O\.K\.?|NG|N\.G\.?|가능|불가|불가능|허용|불허|의무|의무대상|비대상|해당|해당없음|비해당|대상|적정|부족|초과|통과|주의|위험|안전|양호|불량|PASS|FAIL)(\s*[(（\[][^)）\]]{0,24}[)）\]])?[\s.!·:\]】」✓✔✗✘]*$/i,o=/\p{Extended_Pictographic}/u;"complete"===document.readyState?m():addEventListener("load",m),window.__mmMonoRun=g,window.__mmMonoUndo=s}function a(t){var e=/rgba?\(([^)]+)\)/.exec(t||"");if(!e)return null;var r=e[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);return{r:r[0],g:r[1],b:r[2],a:r.length>3?r[3]:1}}function i(t){return(.299*t.r+.587*t.g+.114*t.b)/255}function c(t){return Math.max(t.r,t.g,t.b)-Math.min(t.r,t.g,t.b)}function l(t){return"rgb("+Math.round(t.r)+","+Math.round(t.g)+","+Math.round(t.b)+")"}function u(e,r,n){e.__mmS||(e.__mmS=1,t.push([e,e.getAttribute("style")])),e.style.setProperty(r,n,"important")}function d(t,e){t.__mmL=1,u(t,"box-shadow",e)}function f(t){var e=a(t.backgroundColor),r=a(t.borderTopColor),n=parseFloat(t.borderTopWidth)||parseFloat(t.borderLeftWidth);return e&&e.a>.05&&c(e)>8||n>0&&r&&c(r)>40||/gradient/.test(t.backgroundImage)}function g(){if(!window.MM_MONO_OFF){var t=window.MM_MONO_KEEP||"";document.querySelectorAll(window.MM_MONO_ROOT||"body").forEach(function(g){!function(t,e){t.querySelectorAll("*").forEach(function(e){if(!(e.children.length||e instanceof SVGElement)){var o=(e.textContent||"").trim();if(o&&!(o.length>30)&&n.test(o)){for(var a=e,i=e,c=0;c<4&&i&&i!==t;c++){if(f(getComputedStyle(i))&&i.getBoundingClientRect().height<160){a=i;break}if("TD"===i.tagName||"TH"===i.tagName)break;i=i.parentElement}a.__mmK=1,r.push(a)}}}),e&&t.querySelectorAll(e).forEach(function(t){t.__mmK=1,r.push(t)})}(g,t);var s=g.getBoundingClientRect().width||document.documentElement.clientWidth;[g].concat(Array.prototype.slice.call(g.querySelectorAll("*"))).forEach(function(t){var r=t.tagName;if("SCRIPT"!==r&&"STYLE"!==r&&"IMG"!==r&&"VIDEO"!==r&&"CANVAS"!==r){var n=getComputedStyle(t);if("none"!==n.display){var f=function(t){for(var e=t;e;e=e.parentElement)if(e.__mmK)return e;return null}(t);if(t instanceof SVGElement){if(f)return;["fill","stroke"].forEach(function(e){var r=a(n[e]);if(r&&r.a>0&&c(r)>40){var o=i(r);u(t,e,o<.55?"#555":o<.8?"#999":"#ddd")}})}else{var m=a(n.backgroundColor),b=n.backgroundImage;if(b&&"none"!==b&&/gradient/.test(b)){var p=a((/rgba?\([^)]+\)/.exec(b)||[""])[0]);p&&(m=p),u(t,"background-image","none"),m&&u(t,"background-color",l(m))}var h=t.getBoundingClientRect(),_=h.height,v=t===g||"BODY"===r||"HTML"===r||h.width>=.8*s&&_>=500,w="TD"===r||"TH"===r||"TR"===r,M="TH"===r||!!t.closest("thead");if(m&&m.a>.05){var x=i(m),E=c(m);if(_>0&&_<=8&&(E>40||x<.5));else if(f){if(E>40&&x<.75){var S=function(t){var e=i(t);if(e<.45)return t;var r=.45/e;return{r:t.r*r,g:t.g*r,b:t.b*r}}(m);e.set(f,S),u(t,"background-color",l(function(t,e){return{r:t.r+(255-t.r)*e,g:t.g+(255-t.g)*e,b:t.b+(255-t.b)*e}}(m,.88))),d(t,"inset 0 0 0 1.5px "+l(S)),u(t,"color",l(S))}}else v?u(t,"background-color","transparent"):x<.6?M?u(t,"background-color","#ececec"):w?(u(t,"background-color","transparent"),d(t,"inset 0 1.5px 0 #111, inset 0 -1.5px 0 #111"),u(t,"font-weight","800")):_<64?(u(t,"background-color","transparent"),d(t,"inset 3px 0 0 "+(E>40?l(m):"#111")+", inset 0 -1px 0 #999")):(u(t,"background-color","transparent"),d(t,"inset 0 0 0 1.5px #555")):E>8&&(w||M?u(t,"background-color","#f3f3f3"):(u(t,"background-color","transparent"),0===parseFloat(n.borderTopWidth)&&_>20&&d(t,"inset 0 0 0 1px #bbb")));u(t,"-webkit-print-color-adjust","exact"),u(t,"print-color-adjust","exact")}["Top","Right","Bottom","Left"].forEach(function(e){if(!(f||parseFloat(n["border"+e+"Width"])<=0)){var r=a(n["border"+e+"Color"]);r&&r.a>0&&c(r)>40&&u(t,"border-"+e.toLowerCase()+"-color",i(r)<.6?"#555":"#aaa")}});var k=a(n.color);k&&(f?i(k)>.8&&u(t,"color",l(e.get(f)||{r:17,g:17,b:17})):c(k)>40?u(t,"color",i(k)<.6?"#111":"#555"):i(k)>.8&&u(t,"color","#111")),"none"!==n.textShadow&&u(t,"text-shadow","none"),"none"===n.boxShadow||t.__mmL||u(t,"box-shadow","none"),f||t.children.length||!o.test(t.textContent||"")||u(t,"filter","grayscale(1)")}}}})})}}function s(){for(var n=t.length-1;n>=0;n--){var o=t[n][0],a=t[n][1];null===a?o.removeAttribute("style"):o.setAttribute("style",a),o.__mmS=0,o.__mmL=0}t=[],e=new Map,r.forEach(function(t){t.__mmK=0}),r=[]}function m(){addEventListener("beforeprint",function(){s(),g()}),addEventListener("afterprint",s)}}();</script>
+<script id="mm-foot-stick">!function(){if(!window.__mmFootStick){window.__mmFootStick=1;var e=null,t=0,n=0,o=0,i=!1;"loading"===document.readyState?document.addEventListener("DOMContentLoaded",a):a()}function d(){var d;if((o=0,!i)&&((e=e&&e.isConnected?e:(d=document.querySelectorAll("footer")).length?d[d.length-1]:null)&&(t&&(e.style.marginTop="",t=0),"none"!==getComputedStyle(e).display))){n=parseFloat(getComputedStyle(e).marginTop)||0;var r=document.documentElement.clientHeight||window.innerHeight,a=e.getBoundingClientRect().bottom+(window.pageYOffset||0)+function(e){for(var t=0,n=e.parentElement;n&&n!==document.documentElement;n=n.parentElement){var o=getComputedStyle(n);t+=(parseFloat(o.paddingBottom)||0)+(parseFloat(o.borderBottomWidth)||0)+(parseFloat(o.marginBottom)||0)}return t+(parseFloat(getComputedStyle(e).marginBottom)||0)}(e),m=Math.floor(r-a);m>0&&(t=m,e.style.marginTop=n+m+"px")}}function r(){o||(o=requestAnimationFrame(d))}function a(){if(d(),window.ResizeObserver){var n=new ResizeObserver(r);n.observe(document.body);for(var o=document.body.firstElementChild;o;o=o.nextElementSibling)"SCRIPT"!==o.tagName&&"STYLE"!==o.tagName&&n.observe(o)}window.addEventListener("resize",r),window.addEventListener("orientationchange",r),window.addEventListener("load",r),document.addEventListener("click",function(){setTimeout(r,60),setTimeout(r,400)},!0),document.fonts&&document.fonts.ready&&document.fonts.ready.then(r),window.addEventListener("beforeprint",function(){i=!0,e&&t&&(e.style.marginTop="",t=0)}),window.addEventListener("afterprint",function(){i=!1,r()})}}();</script>
+<script id="sif-print-bar">!function(){var e=["border-top-color","border-bottom-color"];function t(){var t=document.getElementById("a4Page");t&&e.forEach(function(e){t.style.setProperty(e,"#785a28","important")})}function o(){var t=document.getElementById("a4Page");t&&e.forEach(function(e){"#785a28"!==t.style.getPropertyValue(e)&&"rgb(120, 90, 40)"!==t.style.getPropertyValue(e)||t.style.removeProperty(e)})}function r(){setTimeout(function(){addEventListener("beforeprint",t),addEventListener("afterprint",o)},0)}"complete"===document.readyState?r():addEventListener("load",r)}();</script>
+<script id="sif-print-end">!function(){var t=96/25.4,e=261*t-12-7*t;function n(){o();var n=document.getElementById("a4Page");if(n){var r=n.querySelector(":scope > .a4-sign"),i=n.querySelector(":scope > .a4-footer");if(r&&i){var a=document.createElement("div");a.id="sif-endblk",n.insertBefore(a,r),a.appendChild(r),a.appendChild(i);var l=document.createElement("style");l.id="sif-psim",l.textContent=function(){var t=[];function e(n,o){for(var r=0;r<n.length;r++){var i=n[r];4===i.type?e(i.cssRules,o||/\bprint\b/.test(i.media.mediaText)):o&&1===i.type&&t.push(i.cssText)}}for(var n=0;n<document.styleSheets.length;n++)try{e(document.styleSheets[n].cssRules,!1)}catch(t){}return t.join("\n")}()+"\n#a4Page{width:"+(184*t).toFixed(2)+"px!important;}#a4ScaleWrap{transform:none!important;}",document.head.appendChild(l);var d=a.getBoundingClientRect().height+14,s=function(t,n){var o=t.getBoundingClientRect().top+(parseFloat(getComputedStyle(t).borderTopWidth)||0)+(parseFloat(getComputedStyle(t).paddingTop)||0),r=[],i=null;Array.prototype.forEach.call(t.children,function(t){if(t!==n&&"sif-endsp"!==t.id){var e=t.getBoundingClientRect();if(!(e.height<=0)){var a="TABLE"===t.tagName?[t]:[];a.length||(a=Array.prototype.slice.call(t.querySelectorAll("table")));var l=[];if(a.length)a.forEach(function(t){var e=t.tHead?t.tHead.getBoundingClientRect().height:0;if(Array.prototype.forEach.call(t.querySelectorAll("tbody > tr, :scope > tr, tfoot > tr"),function(t){var n=t.getBoundingClientRect();l.push({t:n.top-o,b:n.bottom-o,th:e})}),t.tHead){var n=t.tHead.getBoundingClientRect();l.unshift({t:n.top-o,b:n.bottom-o,th:0,head:1})}}),l.sort(function(t,e){return t.t-e.t}),l.length&&l[0].t-(e.top-o)>1&&l.unshift({t:e.top-o,b:l[0].t,th:0});else if(t.querySelector(".fg")){var d={};Array.prototype.forEach.call(t.querySelectorAll(".fg"),function(t){var e=t.getBoundingClientRect();if(!(e.height<=0)){var n=Math.round(e.top);d[n]?d[n].b=Math.max(d[n].b,e.bottom-o):d[n]={t:e.top-o,b:e.bottom-o,th:0}}}),(l=Object.keys(d).map(function(t){return d[t]}).sort(function(t,e){return t.t-e.t})).length&&l[0].t-(e.top-o)>1&&l.unshift({t:e.top-o,b:l[0].t,th:0,head:1})}else l=[{t:e.top-o,b:e.bottom-o,th:0,brk:e.height>48}];if(i&&(l[0]={t:i.t,b:l[0].b,th:l[0].th},i=null),t.classList.contains("a4-sub"))i=l[0];else for(var s=0;s<l.length;s++)l[s].head&&l[s+1]?l[s+1]={t:l[s].t,b:l[s+1].b,th:l[s+1].th}:r.push(l[s])}}}),i&&r.push(i);var a=0,l=e;return r.forEach(function(t){for(var n=t.t+a,o=t.b+a;n>=l;)l+=e;if(o>l+.5&&o-n<=e&&!t.brk){var r=l-n+(t.th||0);a+=r,o+=r,l+=e}for(;o>l;)l+=e}),n.getBoundingClientRect().top-o+a}(n,a),c=Math.max(1,Math.ceil(s/e));l.remove(),s+d>c*e-4&&(c+=1);var p=document.createElement("div");p.id="sif-endsp",n.appendChild(p),n.style.setProperty("position","relative","important"),n.style.setProperty("box-sizing","content-box","important"),n.style.setProperty("min-height",(c*e-2).toFixed(1)+"px","important"),a.style.cssText="position:absolute;left:0;right:0;bottom:3mm;",p.style.cssText="height:"+d.toFixed(1)+"px;break-inside:avoid;page-break-inside:avoid;"}}}function o(){var t=document.getElementById("a4Page"),e=document.getElementById("sif-endblk"),n=document.getElementById("sif-endsp"),o=document.getElementById("sif-psim");if(e){for(;e.firstChild;)e.parentNode.insertBefore(e.firstChild,e);e.remove()}n&&n.remove(),o&&o.remove(),t&&["position","box-sizing","min-height"].forEach(function(e){t.style.removeProperty(e)})}function r(){setTimeout(function(){addEventListener("beforeprint",n),addEventListener("afterprint",o)},0)}"complete"===document.readyState?r():addEventListener("load",r)}();</script>
+
+<style id="mm-header-local">@media (min-width:768px) and (min-height:600px){.mm-hdr-c .header-inner{padding-top:10px!important;padding-bottom:6px!important}.mm-hdr-c .hdr-h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:640px){.mm-hdr-c .hdr-h1{font-size:15px!important}}}</style>
+<script id="mm-header-js" data-shell=".hdr-shell" data-hide=".hdr-eyebrow,.hdr-sub,.hdr-right-wrap">!function(){var t=document.currentScript,e=t.getAttribute("data-shell"),n=t.getAttribute("data-hide")||"",i=t.getAttribute("data-mq")||"(min-width:768px) and (min-height:600px)";if(e&&window.matchMedia){var d=document.createElement("style");d.id="mm-header-css",d.textContent="@media "+i+"{.mm-hdr{position:-webkit-sticky;position:sticky;top:0;z-index:1100}html{scroll-padding-top:calc(var(--mm-hdr-h,0px) + 8px)}"+(n?".mm-hdr.mm-hdr-c :is("+n+"){display:none!important}":"")+"}@media print{.mm-hdr{position:static!important;margin-bottom:0!important}html{scroll-padding-top:0!important}}",document.head.appendChild(d);var o=window.matchMedia(i),r=null,m=0,a=0,s=!1,c=0,u=0;if(!y()){var l=new MutationObserver(function(){y()&&l.disconnect()});l.observe(document.documentElement,{childList:!0,subtree:!0}),setTimeout(function(){l.disconnect()},15e3)}window.mmHeaderRemeasure=function(){r&&w()}}function h(){return o.matches}function p(){document.documentElement.style.setProperty("--mm-hdr-h",h()?(s?a:m)+"px":"0px")}function f(t){s=t,r.classList.toggle("mm-hdr-c",s),r.style.marginBottom=s?m-a+"px":"",p()}function w(){var t=s;if(r.classList.remove("mm-hdr-c"),r.style.marginBottom="",!h())return s=!1,m=a=0,void p();m=r.offsetHeight,n?(r.classList.add("mm-hdr-c"),a=r.offsetHeight,r.classList.remove("mm-hdr-c")):a=m,s=!1,f(t&&m-a>4),v()}function v(){if(c=0,r&&h()){var t=m-a,e=t>4&&(window.pageYOffset||document.documentElement.scrollTop)>t;e!==s&&f(e)}}function g(){c||(c=requestAnimationFrame(v))}function L(){var t=window.innerWidth;t!==u&&(u=t,w())}function y(){try{r=document.querySelector(e)}catch(t){return r=null,!0}return!!r&&(r.classList.add("mm-hdr"),u=window.innerWidth,w(),window.addEventListener("scroll",g,{passive:!0}),window.addEventListener("resize",L),o.addEventListener?o.addEventListener("change",w):o.addListener&&o.addListener(w),document.fonts&&document.fonts.ready&&document.fonts.ready.then(w),window.addEventListener("load",w),!0)}}();</script>
+
+<script id="mm-fab-js" data-items="[&quot;#fab-group &gt; .help-fab&quot;]">!function(){var t=document.currentScript;if(t&&!window.MMFab){var n="v1.0",e=/install|pwa-fab|pwa-hdr/i,i=f("data-items","[]").map(function(t){var n="string"==typeof t?{sel:t}:t;return{sel:n.sel,kind:n.kind||"tile",install:void 0!==n.install?!!n.install:e.test(n.sel)}});"0"===t.getAttribute("data-pill")||i.some(function(t){return".mm-proj-btn"===t.sel})||i.push({sel:".mm-proj-btn",kind:"pill"});var a=[".pwa-install-banner",".pwa-banner",".pwa-outer",".install-banner",".ibar",".iosgd","#pwa-banner","#pwaBanner","#pwa-install-banner","#pwa-install-bar","#pwa-bottom-banner","#installBanner","#sw-update-bar","#mm-ios-tip"],r=a.concat(f("data-avoid","[]"));if(i.length){var o=window.matchMedia?matchMedia("(max-width:767px)"):null,d=window.matchMedia?matchMedia("(max-height:500px)"):null,p=window.matchMedia?matchMedia("(display-mode: standalone)"):null,l=!1,m=document.createElement("style");m.id="mm-fab-live";var s=document.createElement("style");s.id="mm-fab-style";var u=i.map(function(t){return t.sel}).concat(a,f("data-print-hide","[]")).join(",");s.textContent="@media print{"+u+"{display:none!important}}",document.head.appendChild(s),document.head.appendChild(m);var c="",h={},b=0;g(),addEventListener("resize",x),addEventListener("orientationchange",x),addEventListener("load",x),addEventListener("appinstalled",function(){l=!0,x()}),p&&(p.addEventListener?p.addEventListener("change",x):p.addListener&&p.addListener(x)),document.addEventListener("transitionend",x,!0),document.addEventListener("animationend",x,!0),window.MutationObserver&&new MutationObserver(x).observe(document.body,{childList:!0,subtree:!0,attributes:!0,attributeFilter:["class","style","hidden"]}),window.MMFab={ver:n,layout:g,state:function(){return h}}}}function f(n,e){try{return JSON.parse(t.getAttribute(n)||e)}catch(t){return JSON.parse(e)}}function v(t){if(!t||!t.getClientRects().length)return!1;var n=getComputedStyle(t);return"hidden"!==n.visibility&&"none"!==n.display}function g(){var t,e,a=(t=o&&o.matches,e=d&&d.matches,{R:t?12:18,B:t?16:18,G:e?6:8,tile:e?[60,60]:[72,76],pill:[72,28],mini:[44,44]}),s=innerWidth,u=innerHeight,b=0,f=[];r.forEach(function(t){var n;try{n=document.querySelectorAll(t)}catch(t){return}Array.prototype.forEach.call(n,function(n){if(v(n)){var e=n.getBoundingClientRect();if(!(e.top>=u-1||e.bottom<u-240||e.right<s-a.R-a.tile[0]||e.height>.6*u)){var i=u-e.top+a.G;i>b&&(b=i),f.push(t)}}})});var g=b,x="",w=[],y=null,M=l||!(!p||!p.matches)||!0===navigator.standalone;if(i.forEach(function(t){if(t.install&&M)x+=t.sel+"{display:none!important}";else{var n;try{n=document.querySelector(t.sel)}catch(t){return}if(v(n)){var e=a[t.kind]||a.tile,i="bottom:calc("+a.B+"px + env(safe-area-inset-bottom,0px) + "+Math.round(g)+"px)!important;";x+=t.sel+"{position:fixed!important;right:"+a.R+"px!important;left:auto!important;top:auto!important;"+i+"width:"+e[0]+"px!important;height:"+e[1]+"px!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;z-index:1200!important;"+("tile"===t.kind?"padding:4px 3px!important;border-radius:16px!important;justify-content:center!important;align-items:center!important;gap:2px!important;line-height:1.15!important;text-align:center!important;":"")+("pill"===t.kind?"padding:0 4px!important;border-radius:999px!important;justify-content:center!important;gap:3px!important;font-size:11.5px!important;line-height:1!important;":"")+("mini"===t.kind?"padding:0!important;border-radius:50%!important;":"")+"}","pill"===t.kind&&".mm-proj-btn"===t.sel&&(y=g),w.push({sel:t.sel,kind:t.kind,bottom:a.B+Math.round(g)}),g+=e[1]+a.G}}}),null!==y){var E=a.B+Math.round(y)+a.pill[1]+6;x+=".mm-proj-menu{right:"+a.R+"px!important;left:auto!important;top:auto!important;bottom:calc("+E+"px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100vh - "+(E+8)+"px)!important;overflow:auto!important}"}(x="@media screen{"+x+"}")!==c&&(m.textContent=x,c=x),h={ver:n,geo:a,lift:Math.round(b),liftBy:f,installed:M,slots:w}}function x(){b||(b=(window.requestAnimationFrame||setTimeout)(function(){b=0,g()}))}}();</script>
+
+<script id="mm-project-js" data-tool="LCC비교" data-pos="bottom:110px;right:18px" data-map="{&quot;사업명&quot;:&quot;#projectName&quot;,&quot;위치&quot;:&quot;#siteLoc&quot;,&quot;발주처&quot;:&quot;#client&quot;,&quot;작성자&quot;:&quot;#author&quot;,&quot;연면적&quot;:&quot;-&quot;,&quot;지상층&quot;:&quot;-&quot;,&quot;지하층&quot;:&quot;-&quot;,&quot;높이&quot;:&quot;-&quot;,&quot;구조&quot;:&quot;-&quot;}">!function(){var t=document.currentScript;if(t&&!window.MMProject){var e="MANMIN_PROJECT_V1",r=["사업명","위치","발주처","작성자","연면적","지상층","지하층","높이","구조"],n={"연면적":1,"지상층":1,"지하층":1,"높이":1},o={"사업명":[/공사\s*\(?현장\)?\s*명|공사명|현장명|용역명|프로젝트명|사업명|건물명|건축물명/],"위치":[/대지\s*위치|건축\s*위치|공사\s*위치|현장\s*위치|건설\s*위치|소재지|현장\s*주소|대지\s*주소/],"발주처":[/발주처|발주자|발주기관|건축주/],"작성자":[/작성자/],"연면적":[/연면적/],"지상층":[/지상\s*층/],"지하층":[/지하\s*층/],"높이":[/(건물|건축물)?\s*높이/,/처마|층고|천장|반자|난간|담장|옹벽|파라펫|기준|판독/],"구조":[/구조\s*형식|구조\s*종류|주\s*구조|구조\s*방식/]},a={};try{a=JSON.parse(t.getAttribute("data-map")||"{}")}catch(t){a={}}var i=t.getAttribute("data-tool")||(document.title||"").split(/[·|—-]/)[0].trim(),p=t.getAttribute("data-pos")||"top:10px;right:12px",u=p.replace(/(top|bottom)\s*:\s*(\d+)px/,function(t,e,r){return e+":"+(+r+34)+"px"}),l=(document.querySelector("meta[name=theme-color]")||{}).content||"#334155",c='.mm-proj-ui{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:#1f2937;line-height:1.45;letter-spacing:0}.mm-proj-btn{position:fixed;'+p+";z-index:2147483000;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;font-size:12px;font-weight:600;border-radius:999px;border:1px solid "+l+";color:"+l+";background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer;white-space:nowrap}.mm-proj-btn:hover{background:#fff}.mm-proj-menu{position:fixed;"+u+";z-index:2147483001;background:#fff;border:1px solid #d1d5db;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:6px;min-width:190px}.mm-proj-menu button{display:block;width:100%;text-align:left;padding:8px 10px;font-size:13px;border:0;background:none;border-radius:6px;cursor:pointer;color:#1f2937}.mm-proj-menu button:hover{background:#f3f4f6}.mm-proj-menu .mm-proj-sub{font-size:11px;color:#6b7280;padding:4px 10px 6px;border-bottom:1px solid #eee;margin-bottom:4px}.mm-proj-back{position:fixed;inset:0;z-index:2147483002;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:12px}.mm-proj-dlg{background:#fff;border-radius:12px;max-width:560px;width:100%;max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.25)}.mm-proj-dlg h3{margin:0;padding:14px 16px 4px;font-size:16px;color:"+l+"}.mm-proj-dlg .mm-proj-note{padding:0 16px 8px;font-size:12px;color:#6b7280}.mm-proj-dlg table{width:100%;min-width:0;max-width:100%;table-layout:auto;border-collapse:collapse;font-size:13px}.mm-proj-dlg th,.mm-proj-dlg td{padding:6px 8px;border-top:1px solid #eef0f3;text-align:left;vertical-align:top;white-space:normal;word-break:break-all}.mm-proj-dlg th{font-weight:600;color:#374151;white-space:nowrap;background:#f9fafb}.mm-proj-dlg td.mm-proj-old{color:#9ca3af}.mm-proj-dlg .mm-proj-warn{color:#b45309;font-size:11px}.mm-proj-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px}.mm-proj-foot button{padding:7px 14px;font-size:13px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer}.mm-proj-foot button.mm-proj-ok{background:"+l+";border-color:"+l+";color:#fff;font-weight:600}.mm-proj-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483003;background:#111827;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;max-width:calc(100vw - 32px)}.mm-proj-dlg tr{background:transparent!important}.mm-proj-dlg td{background:#fff!important;color:#1f2937!important;font-size:13px!important;text-transform:none!important;letter-spacing:normal!important}.mm-proj-dlg td.mm-proj-old{color:#9ca3af!important}.mm-proj-dlg th{background:#f9fafb!important;color:#374151!important;font-size:13px!important;font-weight:600!important;text-transform:none!important;letter-spacing:normal!important}@media (max-width:480px){.mm-proj-dlg th,.mm-proj-dlg td{padding:5px 6px;font-size:12px!important}}@media print{.mm-proj-ui{display:none!important}}";"loading"===document.readyState?document.addEventListener("DOMContentLoaded",z):z(),window.MMProject={version:"v1.3",key:e,keys:r,fields:m,collect:y,read:x,save:T,load:A,plan:L,exportFile:C,importText:M}}function d(t,e,r){return Array.prototype.filter.call(document.querySelectorAll("input,select,textarea"),function(o){if(function(t){return t.closest&&t.closest(".mm-proj-ui")}(o)||!function(t,e){var r=e.tagName,o=(e.type||"text").toLowerCase();return"TEXTAREA"===r?!n[t]:"SELECT"===r?"구조"===t:"INPUT"===r&&(n[t]?"number"===o||"text"===o:"text"===o||"search"===o)}(t,o))return!1;var a=function(t){for(var e=(t.placeholder||"")+" "+(t.getAttribute("aria-label")||"")+" "+(t.labels&&t.labels[0]?t.labels[0].innerText:""),r=t.parentElement,n=0;n<3&&r;n++,r=r.parentElement){var o=Array.prototype.filter.call(r.childNodes,function(e){return!(e===t||3!==e.nodeType&&e.querySelector&&e.querySelector("input,select,textarea"))}).map(function(t){return t.textContent}).join(" ").trim();if(o){e+=" "+o.slice(0,40);break}}return e}(o);return e.test(a)&&!(r&&r.test(a))})}function m(t){var e=a[t];if("-"===e)return[];if(e&&0===e.indexOf("re:"))return d(t,new RegExp(e.slice(3)));if(e)try{return Array.prototype.slice.call(document.querySelectorAll(e))}catch(t){return[]}var n=r.filter(function(e){return e!==t&&a[e]&&"-"!==a[e]&&0!==a[e].indexOf("re:")});return d(t,o[t][0],o[t][1]).filter(function(t){return!n.some(function(e){try{return t.matches(a[e])}catch(t){return!1}})})}function s(t){if("SELECT"===t.tagName){var e=t.options[t.selectedIndex];return e&&""!==t.value?(e.text||"").trim():""}return(t.value||"").trim()}function f(t,e){var r="SELECT"===t.tagName?HTMLSelectElement.prototype:"TEXTAREA"===t.tagName?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,n=Object.getOwnPropertyDescriptor(r,"value");n&&n.set?n.set.call(t,e):t.value=e,t.dispatchEvent(new Event("input",{bubbles:!0})),t.dispatchEvent(new Event("change",{bubbles:!0}))}function g(t,e){var r=String(e).replace(/\s+/g,""),n=null;return Array.prototype.forEach.call(t.options,function(t){n||""===t.value||(t.text||"").replace(/\s+/g,"")!==r&&t.value!==e||(n=t)}),n}function b(t,e){return"number"!==(t.type||"").toLowerCase()||/^-?\d+(\.\d+)?$/.test(String(e))}function x(){try{var t=localStorage.getItem(e);return t?JSON.parse(t):null}catch(t){return null}}function h(t){try{return localStorage.setItem(e,JSON.stringify(t)),!0}catch(t){return!1}}function v(t){var e={};return t&&"object"==typeof t?(r.forEach(function(r){null!=t[r]&&""!==String(t[r]).trim()&&(e[r]=String(t[r]).trim().slice(0,200))}),e.updated="string"==typeof t.updated?t.updated.slice(0,40):"",e.from="string"==typeof t.from?t.from.slice(0,60):"",e):null}function j(){var t=new Date,e=function(t){return(t<10?"0":"")+t};return t.getFullYear()+"-"+e(t.getMonth()+1)+"-"+e(t.getDate())+" "+e(t.getHours())+":"+e(t.getMinutes())}function y(){var t={};return r.forEach(function(e){var r=function(t){var e=m(t),r="";return e.forEach(function(t){var e=s(t);e&&!r&&function(t){return!!t.getClientRects().length}(t)&&(r=e)}),r||e.forEach(function(t){var e=s(t);e&&!r&&(r=e)}),r}(e);r&&(t[e]=r)}),t}function k(t,e,r){var n=document.createElement(t);for(var o in e||{})n.setAttribute(o,e[o]);return null!=r&&(n.innerHTML=r),n}function w(t){return String(t).replace(/[&<>"]/g,function(t){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[t]})}function E(t){var e=k("div",{class:"mm-proj-ui mm-proj-toast no-print",role:"status"});e.textContent=t,document.body.appendChild(e),setTimeout(function(){e.remove()},2600)}function S(t,e,r,n,o){var a=k("div",{class:"mm-proj-ui mm-proj-back no-print"}),i=k("div",{class:"mm-proj-dlg",role:"dialog","aria-modal":"true","aria-label":t});function p(){a.remove(),document.removeEventListener("keydown",u)}function u(t){"Escape"===t.key&&p()}return i.innerHTML="<h3>"+w(t)+'</h3><div class="mm-proj-note">'+e+"</div>"+r+'<div class="mm-proj-foot"><button type="button" class="mm-proj-no">닫기</button>'+(n?'<button type="button" class="mm-proj-ok">'+w(n)+"</button>":"")+"</div>",a.appendChild(i),document.body.appendChild(a),document.addEventListener("keydown",u),a.addEventListener("click",function(t){t.target===a&&p()}),i.querySelector(".mm-proj-no").onclick=p,n&&(i.querySelector(".mm-proj-ok").onclick=function(){!1!==o(i)&&p()}),i}function T(){var t=y(),e=v(x())||{},n=Object.keys(t);n.length?S("건물개요 저장","지금 도구의 값을 이 기기 브라우저에 담습니다. 다른 MANMIN 도구에서 「불러오기」로 씁니다. 작성일 · 용도는 담지 않습니다.","<table><tr><th>항목</th><th>담을 값</th><th>저장돼 있던 값</th></tr>"+r.map(function(r){var n=t[r],o=e[r]||"";return n||o?"<tr><th>"+r+"</th><td>"+(n?w(n):'<span class="mm-proj-old">(이 도구에 없음 — 그대로 둠)</span>')+'</td><td class="mm-proj-old">'+w(o||"—")+"</td></tr>":""}).join("")+"</table>","저장",function(){var o={};r.forEach(function(r){var n=t[r]||e[r];n&&(o[r]=n)}),o.updated=j(),o.from=i,h(o)?E("건물개요를 저장했습니다 · "+n.length+"개 항목"):E("저장하지 못했습니다(브라우저 저장소 막힘) — 「파일로 내보내기」를 쓰세요")}):E("이 화면에서 담을 건물개요 값이 없습니다 — 입력 칸(프로젝트 · 공사 정보)이 있는 탭을 연 뒤 다시 저장하세요")}function L(t){return r.map(function(e){var r=t[e];if(!r)return null;var n=m(e).filter(function(t){return function(t,e){return"SELECT"!==t.tagName||!!g(t,e)}(t,r)&&b(t,r)});if(!n.length)return null;var o="",a=!0;return n.forEach(function(t){var e=s(t);e&&!o&&(o=e),e===String(r)||"SELECT"===t.tagName&&e.replace(/\s+/g,"")===String(r).replace(/\s+/g,"")||(a=!1)}),{k:e,v:r,fs:n,cur:o,same:a,on:!o}}).filter(Boolean)}function A(t){if((t=v(t||x()))&&r.some(function(e){return t[e]})){var e=L(t),n=e.filter(function(t){return!t.same}),o=(t.updated?"저장 "+w(t.updated):"저장값")+(t.from?" · "+w(t.from):"");if(n.length)S("건물개요 불러오기",o+"<br>체크한 항목만 채웁니다. 이미 입력된 칸은 체크가 꺼져 있습니다.","<table><tr><th></th><th>항목</th><th>불러올 값</th><th>지금 값</th></tr>"+n.map(function(t,e){return'<tr><td><input type="checkbox" data-i="'+e+'"'+(t.on?" checked":"")+' aria-label="'+t.k+' 채우기"></td><th>'+t.k+"</th><td>"+w(t.v)+(t.fs.length>1?' <span class="mm-proj-warn">(칸 '+t.fs.length+"곳)</span>":"")+'</td><td class="mm-proj-old">'+(t.cur?w(t.cur)+'<br><span class="mm-proj-warn">입력돼 있음 — 체크해야 덮어씀</span>':"(비어 있음)")+"</td></tr>"}).join("")+"</table>","채우기",function(t){var e=0;Array.prototype.forEach.call(t.querySelectorAll("input[type=checkbox]"),function(t){if(t.checked){var r=n[+t.getAttribute("data-i")];r.fs.forEach(function(t){(function(t,e){if("SELECT"===t.tagName){var r=g(t,e);return!!r&&(f(t,r.value),!0)}return!!b(t,e)&&(f(t,String(e)),!0)})(t,r.v)&&e++})}}),E(e?"건물개요 "+e+"칸을 채웠습니다":"채운 칸이 없습니다")});else S("건물개요 불러오기",o+"<br>"+(e.length?"이미 같은 값입니다.":"이 화면에서 채울 칸을 찾지 못했습니다. 입력 칸(프로젝트 · 공사 정보)이 있는 탭을 연 뒤 다시 불러오세요."),"","",null)}else E("저장된 건물개요가 없습니다 — 다른 도구에서 먼저 「저장」하거나 파일을 가져오세요")}function C(){var t=v(x());if(!t||!r.some(function(e){return t[e]})){var n=y();if(!Object.keys(n).length)return void E("내보낼 건물개요가 없습니다");(t=n).updated=j(),t.from=i}t.format=e;var o,a,p=["건물개요",(t.사업명||"").replace(/[\\\/:*?"<>|]/g,"").replace(/\s+/g,""),(o=new Date,a=function(t){return(t<10?"0":"")+t},o.getFullYear()+a(o.getMonth()+1)+a(o.getDate()))].filter(Boolean).join("_")+".json",u=new Blob([JSON.stringify(t,null,2)],{type:"application/json"}),l=k("a",{href:URL.createObjectURL(u),download:p});document.body.appendChild(l),l.click(),setTimeout(function(){URL.revokeObjectURL(l.href),l.remove()},1e3),E("파일로 내보냈습니다 · "+p)}function M(t){var e;try{e=v(JSON.parse(t))}catch(t){e=null}return e&&r.some(function(t){return e[t]})?(h(e),A(e),e):(E("건물개요 파일이 아닙니다"),null)}function N(){var t=k("input",{type:"file",accept:".json,application/json",class:"mm-proj-ui",style:"display:none"});t.onchange=function(){var e=t.files&&t.files[0];if(e){var r=new FileReader;r.onload=function(){M(String(r.result)),t.remove()},r.readAsText(e,"utf-8")}},document.body.appendChild(t),t.click()}function z(){if(!document.querySelector(".mm-proj-btn")){var t=k("style",{id:"mm-project-style"});t.textContent=c,document.head.appendChild(t);var e=k("button",{type:"button",class:"mm-proj-ui mm-proj-btn no-print",title:"같은 현장의 표지 정보 · 건물 수치를 저장하고 다른 MANMIN 도구에서 불러옵니다","aria-haspopup":"menu"},"🏢 건물개요");e.onclick=function(){!function(t){var e=document.querySelector(".mm-proj-menu");if(e)e.remove();else{var r=v(x()),n=k("div",{class:"mm-proj-ui mm-proj-menu no-print",role:"menu"});n.innerHTML='<div class="mm-proj-sub">'+(r&&r.사업명?"저장됨: "+w(r.사업명)+"<br>"+w(r.updated||""):"저장된 건물개요 없음")+'</div><button type="button" data-a="save" role="menuitem">💾 저장 — 지금 값 담기</button><button type="button" data-a="load" role="menuitem">📥 불러오기</button><button type="button" data-a="exp" role="menuitem">⬇ 파일로 내보내기(.json)</button><button type="button" data-a="imp" role="menuitem">⬆ 파일 가져오기</button>',document.body.appendChild(n),n.onclick=function(t){var e=t.target.closest("button");e&&(n.remove(),{save:T,load:function(){A()},exp:C,imp:N}[e.getAttribute("data-a")]())},setTimeout(function(){document.addEventListener("click",function e(r){n.contains(r.target)||r.target===t||n.remove(),document.removeEventListener("click",e)})},0)}}(e)},document.body.appendChild(e)}}}();</script>
+
+<style id="mm-print-css">
+
+@media print{
+  @page{size:A4 portrait;margin:14mm 12mm 22mm 14mm}
+  html,body{background:#fff!important}            
+  .mm-deco{display:none!important}                 
+  thead{display:table-header-group}                
+  tfoot{display:table-footer-group}
+  tr{break-inside:avoid;page-break-inside:avoid}   
+}
+</style>
+<script id="mm-print-js" data-name="LCC분석서" data-pageno="0">!function(){var t,e=window.html2canvas;function n(t){if(!t||t.__mm)return t;function e(e,n){document.querySelectorAll("style,link[rel=stylesheet]").forEach(function(t){t.setAttribute("data-mm-own","1")});var r=(n=Object.assign({},n||{})).onclone;return n.onclone=function(t,e){return t.querySelectorAll("style,link[rel=stylesheet]").forEach(function(t){!t.hasAttribute("data-mm-own")&&(t.textContent||"").indexOf("___html2canvas___")<0&&t.remove()}),r?r(t,e):void 0},t(e,n)}e.__mm=1;try{Object.keys(t).forEach(function(n){e[n]=t[n]})}catch(t){}return e}t=e?n(e):function e(n,r){return new Promise(function(o,a){var l=document.createElement("script");l.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",l.integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H",l.crossOrigin="anonymous",l.onload=function(){t&&t!==e?o(t(n,r)):a(new Error("html2canvas 초기화 실패"))},l.onerror=function(){a(new Error("html2canvas 로드 실패 — 네트워크·차단 확인"))},document.head.appendChild(l)})};try{Object.defineProperty(window,"html2canvas",{configurable:!0,get:function(){return t},set:function(e){t=n(e)}})}catch(e){window.html2canvas=t}}(),function(){var t=document.currentScript;if(t&&!window.__mmMeta){window.__mmMeta=1;var e=t.getAttribute("data-name")||"",n=t.getAttribute("data-alt")||"",r=t.getAttribute("data-proj")||"";if("1"===t.getAttribute("data-pageno")){var o=document.createElement("style");o.id="mm-pageno",o.textContent='@page{@bottom-center{content:counter(page) " / " counter(pages);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-size:8pt;color:#555;vertical-align:top;padding-top:5mm}}',document.head.appendChild(o)}var a=/공사\s*\(?현장\)?\s*명|공사명|현장명|용역명|프로젝트명|사업명|건물명|건축물명/,l=/^(공사\s*\(?현장\)?\s*명|공\s*사\s*명|현장명|용역명|프로젝트명|사업명)\s*[:：]?\s*/,i=null,c=null;addEventListener("beforeprint",function(){var t,r,o=e;n.split(";").forEach(function(t){var e=t.lastIndexOf("=");if(e>0)try{document.querySelector(t.slice(0,e))&&(o=t.slice(e+1))}catch(t){}}),null===i&&(i=document.title),c=document.title=o?[o,u(),(t=new Date,r=function(t){return(t<10?"0":"")+t},t.getFullYear()+r(t.getMonth()+1)+r(t.getDate()))].filter(Boolean).map(function(t){return t.replace(/[\\\/:*?"<>|]/g,"").replace(/\s+/g,"")}).join("_"):" "}),addEventListener("afterprint",function(){null!==i&&document.title===c&&(document.title=i),i=c=null})}function u(){var t=r?document.querySelectorAll(r):Array.prototype.filter.call(document.querySelectorAll("input[type=text],input:not([type])"),function(t){return a.test(function(t){for(var e=(t.placeholder||"")+" "+(t.getAttribute("aria-label")||"")+" "+(t.labels&&t.labels[0]?t.labels[0].innerText:""),n=t.parentElement,r=0;r<3&&n;r++,n=n.parentElement){var o=Array.prototype.filter.call(n.childNodes,function(e){return!(e===t||3!==e.nodeType&&e.querySelector&&e.querySelector("input,select,textarea"))}).map(function(t){return t.textContent}).join(" ").trim();if(o){e+=" "+o.slice(0,40);break}}return e}(t))}),e=null,n=null;return Array.prototype.forEach.call(t,function(t){var r=(t.value||"").trim();r&&(n||(n=r),!e&&t.getClientRects().length&&(e=r))}),e||n||function(){for(var t=document.querySelectorAll("td,th,dt,dd,div,span,b,strong,p,li,label"),e="",n=0;n<t.length&&!e;n++){var r=t[n],o=(r.textContent||"").replace(/\s+/g," ").trim();if(!(!o||o.length>70||!l.test(o)||r.children.length>3)){var a=o.replace(l,"").split(/\s*(설계자|작성자|작성일|발주처|대지위치|위치|날짜|일자|용도)\s*[:：]/)[0].trim();!a&&r.nextElementSibling&&(a=(r.nextElementSibling.textContent||"").replace(/\s+/g," ").trim()),a&&a.length<=60&&!/^(\(미입력\)|미입력|[-—–·]+)$/.test(a)&&!/^[·\/|(]/.test(a)&&!/작성자|설계자|입력|카드|선택|예\)|예:/.test(a)&&(e=a)}}return e}()}}(),function(){if(!window.__mmCrisp){window.__mmCrisp=1;var t=["Pretendard Variable","Pretendard","Noto Sans KR","Noto Sans KR Local"],e=["JetBrains Mono","DM Mono","Noto Sans Mono","Source Code Pro","D2Coding"],n=/^["']?(JetBrains Mono|DM Mono|Noto Sans Mono|Source Code Pro|D2Coding|Consolas|monospace)["']?$/i,r="";[100,200,300,400,500,600,700,800,900].forEach(function(n){var o=n>=600;t.forEach(function(t){r+=l(t,o?"local('Malgun Gothic Bold'),local('MalgunGothic-Bold')":"local('Malgun Gothic'),local('MalgunGothic')",n,"ascent-override:95.2%;descent-override:24.1%;line-gap-override:0%")}),e.forEach(function(t){r+=l(t,o?"local('Consolas Bold'),local('Consolas-Bold')":"local('Consolas')",n,"ascent-override:102%;descent-override:30%;line-gap-override:0%")})});var o=null,a=new Map;addEventListener("afterprint",f),"complete"===document.readyState?setTimeout(m,0):addEventListener("load",function(){setTimeout(m,0)}),window.__mmCrispRun=d,window.__mmCrispUndo=f}function l(t,e,n,r){return"@font-face{font-family:'"+t+"';src:"+e+";font-weight:"+n+";"+r+"}"}function i(t){var e=/rgba?\(([^)]+)\)/.exec(t||"");if(!e)return null;var n=e[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);return{r:n[0],g:n[1],b:n[2],a:n.length>3?n[3]:1}}function c(t){return(.299*t.r+.587*t.g+.114*t.b)/255}function u(t,e){var n=e/c(t);return"rgb("+Math.round(t.r*n)+","+Math.round(t.g*n)+","+Math.round(t.b*n)+")"}function s(t,e,n){var r=a.get(t);r||(r={a:t.getAttribute("style"),p:[]},a.set(t,r));var o=[e,t.style.getPropertyValue(e),t.style.getPropertyPriority(e)];t.style.setProperty(e,n,"important"),o.push(t.style.getPropertyValue(e)),r.p.push(o)}function d(){if(!window.MM_CRISP_OFF){(o=document.createElement("style")).id="mm-print-crisp-ff",o.textContent=r,document.head.appendChild(o);var t=new Map;document.body.querySelectorAll("*").forEach(function(t){var r=t.tagName;if(!("SCRIPT"===r||"STYLE"===r||t instanceof SVGElement)){var o=getComputedStyle(t);if("none"!==o.display){"600"===o.fontWeight&&n.test(o.fontFamily.split(",")[0])&&s(t,"font-weight","400");var a=e(t)>.75,l=i(o.color);if(l&&l.a>.3&&a&&t.firstChild){var d=c(l),f=function(t){return(Math.max(t.r,t.g,t.b)-Math.min(t.r,t.g,t.b))/255}(l);f<.22&&d>.52?s(t,"color","#4B5563"):f>=.22&&d>.6&&s(t,"color",u(l,.48))}["top","right","bottom","left"].forEach(function(e){var n=parseFloat(o["border-"+e+"-width"]),r=o["border-"+e+"-style"];if(n&&"none"!==r&&"hidden"!==r){var l=i(o["border-"+e+"-color"]);l&&l.a>0&&c(l)>.85&&a&&s(t,"border-"+e+"-color",u(l,.72)),n<.66&&s(t,"border-"+e+"-width","0.5pt")}})}}})}function e(n){if(!n||1!==n.nodeType)return 1;if(t.has(n))return t.get(n);var r=i(getComputedStyle(n).backgroundColor),o=r&&r.a>.5?c(r):e(n.parentElement);return t.set(n,o),o}}function f(){o&&(o.remove(),o=null),a.forEach(function(t,e){if(t.p.every(function(t){return e.style.getPropertyValue(t[0])===t[3]}))null===t.a?e.removeAttribute("style"):e.setAttribute("style",t.a);else for(var n=t.p.length-1;n>=0;n--){var r=t.p[n];e.style.getPropertyValue(r[0])===r[3]&&(""===r[1]?e.style.removeProperty(r[0]):e.style.setProperty(r[0],r[1],r[2]))}}),a=new Map}function m(){addEventListener("beforeprint",function(){f(),d()})}}();</script>
+
+</body>
+</html>
